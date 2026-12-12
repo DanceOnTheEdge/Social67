@@ -1,176 +1,181 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Social 67</title>
-    <link rel="stylesheet" href="style.css" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Social 67 | Salsa &amp; bachata every Wednesday in Sacramento</title>
+    <meta
+      name="description"
+      content="Salsa and bachata every Wednesday at The Press Club in Midtown Sacramento. Lesson at 7:30 PM, social 8:30 to 11:30 PM. $12, lesson included."
+    />
+    <link rel="canonical" href="https://social67.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://social67.com/" />
+    <meta property="og:title" content="Social 67 | Salsa &amp; bachata every Wednesday" />
+    <meta
+      property="og:description"
+      content="Every Wednesday at The Press Club in Midtown Sacramento. Lesson 7:30 PM, social 8:30 to 11:30 PM. $12, lesson included."
+    />
+    <meta
+      property="og:image"
+      content="https://res.cloudinary.com/dgwt1fgpw/video/upload/so_8,w_1200,h_630,c_fill,q_auto/v1753906902/Social67video_jscdrc.jpg"
+    />
+    <meta name="theme-color" content="#000000" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <!-- NAVIGATION BAR -->
-    <nav class="navbar">
-      <div class="nav-container">
-        <a href="#home" class="logo">Social 67</a>
-        <div class="menu-toggle" id="mobile-menu">
-          <span class="bar"></span>
-          <span class="bar"></span>
-          <span class="bar"></span>
-        </div>
-        <ul class="nav-links">
-          <li><a href="#home">Home</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#events">Events</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </div>
-    </nav>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- HERO SECTION -->
-    <header id="home">
-      <div class="hero-video">
-        <video autoplay muted loop playsinline id="bg-video">
-          <source
-            src="https://res.cloudinary.com/dgwt1fgpw/video/upload/v1753906902/Social67video_jscdrc.mov"
-            type="video/mp4"
-          />
-          Your browser does not support the video tag.
-        </video>
-        <div class="video-overlay"></div>
-      </div>
-
-      <div class="overlay">
-        <h1><img src="Social67_white.png" alt="Social 67 Logo" /></h1>
-        <p>The Capital’s #1 Spot for Salsa & Bachata</p>
-        <div class="hero-buttons">
-          <a href="https://wa.me/1234567890" class="btn">Join WhatsApp</a>
-          <a href="https://www.waiverfile.com/b/Social67/Waiver.aspx?formid=8edbc39a-ed15-4494-aa20-aafbc2ae8c90" class="btn">
-            Sign One-Time Waiver
-          </a>
-          <a href="https://mailchi.mp/example/signup" class="btn">
-            Join Our Newsletter
-          </a>
-        </div>
-      </div>
-    </header>
-
-    <!-- ABOUT SECTION -->
-    <section id="about" class="about">
-      <div class="about-content">
-        <div class="about-text">
-          <h2>About Social 67</h2>
-          <p>
-            Social 67 was created by a group of veterans at VFW Post 67 with one
-            goal in mind: to bring new life to the Post by uniting people
-            through Latin music, dance, and community. What started as a simple
-            idea has grown into Sacramento’s favorite midweek spot—where salsa,
-            bachata, and good energy bring people together every Wednesday
-            night. But this is more than just a dance event. Every time you show
-            up, you’re helping breathe new life into a historic veterans
-            hall—supporting the mission to make Post 67 a thriving community
-            space once again. By dancing here, you’re not only enjoying the
-            music—you’re helping build something meaningful.
-          </p>
-        </div>
-        <div class="about-media">
-          <!-- Choose either a photo carousel or FB feed -->
-          <!-- <div class="carousel">YOUR CAROUSEL CODE HERE</div> -->
-          <iframe
-            src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fsocialsix7&tabs=timeline&width=340&height=400"
-            width="100%"
-            height="400"
-            style="border: none; overflow: hidden"
-            scrolling="no"
-            frameborder="0"
-            allowfullscreen="true"
-            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-          ></iframe>
-        </div>
-      </div>
-    </section>
-
-    <!-- EVENT SECTION -->
-    <section id="events" class="info">
-      <h2>Upcoming Events</h2>
-      <div class="event-content">
-        <img
-          src="assets/flyer-wednesday.png"
-          alt="Wednesday Flyer"
-          class="event-flyer"
+    <header class="hero">
+      <video
+        class="hero-video"
+        id="hero-video"
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        poster="https://res.cloudinary.com/dgwt1fgpw/video/upload/so_8,w_1280,q_auto/v1753906902/Social67video_jscdrc.jpg"
+        aria-hidden="true"
+      >
+        <source
+          src="https://res.cloudinary.com/dgwt1fgpw/video/upload/q_auto:eco,vc_h264,w_960/v1753906902/Social67video_jscdrc.mp4"
+          type="video/mp4"
         />
-        <div class="event-details">
-          <p>📍 VFW Post 67, 2784 Stockton Blvd</p>
-          <p>🕗 Wednesdays: Class @ 8PM | Social @ 9PM</p>
-          <p>🎟️ $10 Admission (includes both class & social)</p>
-          <a
-            href="https://www.eventbrite.com/o/social-67-110388883731"
-            class="btn"
+      </video>
+      <div class="hero-overlay"></div>
+
+      <div class="hero-content">
+        <h1>
+          <img src="Social67_white.png" alt="Social 67" width="1000" height="568" />
+        </h1>
+        <p class="tagline">Salsa &amp; bachata every Wednesday in Sacramento</p>
+        <p class="hero-facts">
+          Lesson 7:30&nbsp;PM · Social 8:30–11:30&nbsp;PM · $12, lesson included
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://www.eventbrite.com/o/social-67-110388883731"
             >RSVP on Eventbrite</a
           >
+          <a class="btn" href="#night">Plan your night</a>
         </div>
       </div>
-    </section>
 
-    <!-- CONTACT SECTION -->
-    <section id="contact" class="contact">
-      <h2>Contact Us</h2>
-      <form
-        action="mailto:info@social67sac.com"
-        method="post"
-        enctype="text/plain"
-      >
-        <label for="name">Name:</label>
-        <input type="text" id="name" name="name" required />
+      <button class="video-toggle" id="video-toggle" type="button" hidden>
+        Pause video
+      </button>
+    </header>
 
-        <label for="email">Email:</label>
-        <input type="email" id="email" name="email" required />
+    <main id="main">
+      <section id="night" class="section" aria-labelledby="night-title">
+        <h2 id="night-title">The night</h2>
+        <dl class="facts">
+          <div>
+            <dt>When</dt>
+            <dd>Every Wednesday</dd>
+          </div>
+          <div>
+            <dt>Lesson</dt>
+            <dd>7:30&nbsp;PM</dd>
+          </div>
+          <div>
+            <dt>Social</dt>
+            <dd>8:30–11:30&nbsp;PM</dd>
+          </div>
+          <div>
+            <dt>Entry</dt>
+            <dd>$12, lesson included</dd>
+          </div>
+          <div class="facts-wide">
+            <dt>Where</dt>
+            <dd>
+              The Press Club in Midtown<br />
+              1119 21st St, Sacramento, CA 95811
+            </dd>
+          </div>
+        </dl>
+        <p>Come for the lesson, stay for the social.</p>
+        <p class="actions">
+          <a
+            class="btn btn-primary"
+            href="https://www.google.com/maps/search/?api=1&amp;query=The+Press+Club%2C+1119+21st+St%2C+Sacramento%2C+CA+95811"
+            >Get directions</a
+          >
+          <a class="btn" href="https://www.eventbrite.com/o/social-67-110388883731"
+            >RSVP on Eventbrite</a
+          >
+        </p>
+      </section>
 
-        <label for="message">Message:</label>
-        <textarea id="message" name="message" rows="5" required></textarea>
+      <section class="section section-highlight" aria-labelledby="paso-title">
+        <h2 id="paso-title">Taking a Paso Unido course?</h2>
+        <p>
+          Then Social 67 is free for you, every Wednesday from your first lesson to your
+          last, 7:30&nbsp;PM lesson included. Just give your name at the door.
+        </p>
+        <p>
+          New to dancing?
+          <a
+            href="https://www.pasounido.com/classes?utm_source=social67&amp;utm_medium=referral&amp;utm_content=home"
+            >Start with a Paso Unido course</a
+          >.
+        </p>
+      </section>
 
-        <button type="submit" class="btn">Send</button>
-      </form>
+      <section class="section" aria-labelledby="about-title">
+        <h2 id="about-title">About Social 67</h2>
+        <p>
+          Social 67 was started by a group of veterans at VFW Post 67 with one goal: bring
+          people together through Latin music, dance and community. What began as a simple
+          idea became Sacramento's midweek home for salsa and bachata, where good music and
+          good energy fill every Wednesday night.
+        </p>
+      </section>
 
-      <div class="social-actions">
-        <h3>Stay Connected</h3>
-        <ul class="social-links">
-          <li>
-            <a href="https://www.meetup.com/sacramento-salsa-bachata-dancing/"
-              >Join Meetup</a
-            >
-          </li>
-          <li>
-            <a href="https://www.facebook.com/socialsix7"
-              >Like us on Facebook</a
-            >
-          </li>
-          <li>
-            <a href="https://www.instagram.com/socialsix7"
-              >Follow on Instagram</a
-            >
-          </li>
-          <li>
-            <a href="https://www.youtube.com/@social67">Subscribe on YouTube</a>
-          </li>
-          <li>
-            <a href="https://www.tiktok.com/@social67_">Follow on TikTok</a>
-          </li>
-          <li>
-            <a href="https://mailchi.mp/2d2e5bd75481/5b2sdw9ph4"
-              >Get Email Updates</a
-            >
-          </li>
-          <li><a href="https://wa.me/1234567890">Join WhatsApp Group</a></li>
+      <section class="section" aria-labelledby="follow-title">
+        <h2 id="follow-title">Follow along</h2>
+        <ul class="links">
+          <li><a href="https://www.instagram.com/socialsix7">Instagram</a></li>
+          <li><a href="https://www.facebook.com/socialsix7">Facebook</a></li>
+          <li><a href="https://www.tiktok.com/@social67_">TikTok</a></li>
+          <li><a href="https://www.youtube.com/@social67">YouTube</a></li>
+          <li><a href="https://www.eventbrite.com/o/social-67-110388883731">Eventbrite</a></li>
         </ul>
-      </div>
-    </section>
+        <p>Questions? Email <a href="mailto:info@social67.com">info@social67.com</a>.</p>
+      </section>
+    </main>
 
-    <!-- FOOTER -->
-    <footer>
-      <p>Social 67 &mdash; Established 2025</p>
+    <footer class="footer">
+      <p>© Social 67 · Sacramento, California</p>
     </footer>
+
+    <script>
+      (function () {
+        var video = document.getElementById("hero-video");
+        var toggle = document.getElementById("video-toggle");
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+        if (!video || !toggle) return;
+        function setLabel() {
+          toggle.textContent = video.paused ? "Play video" : "Pause video";
+        }
+        toggle.hidden = false;
+        toggle.addEventListener("click", function () {
+          if (video.paused) video.play();
+          else video.pause();
+        });
+        video.addEventListener("play", setLabel);
+        video.addEventListener("pause", setLabel);
+        if (!reduce.matches) {
+          var p = video.play();
+          if (p && p.catch) p.catch(setLabel);
+        }
+        setLabel();
+      })();
+    </script>
   </body>
 </html>
