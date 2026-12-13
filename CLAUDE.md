@@ -62,12 +62,9 @@ Change a fact only when the owner confirms it, and update this list and a decisi
 
 ## Today's setup
 
-Two copies live side by side until Slice S1.3 (decision 0002):
-
-- **Live now:** the plain HTML page in the repo root (`index.html`, `style.css`), published by
-  GitHub Pages from `main`, custom domain in `CNAME`. Don't edit it; S1.3 removes it.
-- **The new site:** Next.js in `src/app/` (Node 26: `nvm use`), deployed by Vercel (project
-  `social67`). Preview links only until the DNS switch.
+Next.js in `src/app/` (Node 26: `nvm use`), deployed by Vercel (project `social67`, team DOTE)
+from `main`. social67.com points at Vercel; `www` redirects to it (decision 0004).
+`NEXT_PUBLIC_SITE_INDEXABLE=true` is set for production only, so previews stay out of search.
 
 Check a change locally with `npm run dev`, then open http://localhost:3000 (test at 360px and
 desktop, keyboard and reduced motion). Before a PR: `npm run lint`, `npm run typecheck`,
