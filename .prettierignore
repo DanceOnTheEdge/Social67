@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+build
+package-lock.json
+next-env.d.ts
+test-results
+playwright-report
+# The old GitHub Pages page: kept unchanged until the DNS switch (Slice S1.3), then removed.
+/index.html
+/style.css

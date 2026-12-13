@@ -1,7 +1,20 @@
 # Social 67 website
 
 One page for [social67.com](https://social67.com): salsa and bachata every Wednesday in
-Sacramento. Plain HTML and CSS, published by GitHub Pages from `main`.
+Sacramento.
+
+Right now social67.com is served by GitHub Pages from the plain `index.html` and `style.css`
+in this folder. The same page, rebuilt in Next.js in `src/app/`, is deployed to Vercel for
+previews; it takes over social67.com at the DNS switch (Slice S1.3, decision 0002).
+
+## Working on the Next.js site
+
+```sh
+nvm use          # Node 26
+npm install
+npm run dev      # http://localhost:3000
+npm run test:e2e # end-to-end and accessibility tests (builds first)
+```
 
 ## Facts on the page
 
