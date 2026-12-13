@@ -28,3 +28,6 @@ next-env.d.ts
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# the browser tests' calendar, written by scripts/test-calendar.mjs
+/tests/fixtures/calendar.generated.csv

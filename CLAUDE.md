@@ -37,7 +37,8 @@ Change a fact only when the owner confirms it, and update this list and a decisi
 
 ## Never, without explicit owner approval
 
-- Invent dates, prices, themes, DJs, instructors, testimonials or achievements.
+- Invent dates, prices, themes, DJs, instructors, testimonials or achievements. Calendar
+  content (dates, themes, DJs, nights off) comes only from the owner's Sheet (decision 0005).
 - Publish customer-facing policy or consent text. Published policies are never edited: add a
   new version.
 - Add analytics, pixels or other trackers (they need an approved privacy policy first).

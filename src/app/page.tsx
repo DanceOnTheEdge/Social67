@@ -1,23 +1,34 @@
 import Image from "next/image";
 
+import { loadCalendar } from "@/lib/calendar/load";
+import { byMonth, nextNight, pacificNow, upcomingNights } from "@/lib/calendar/nights";
 import { EVENTBRITE } from "@/lib/site";
 
+import { Calendar, NextNight } from "./calendar";
 import { HeroVideo } from "./hero-video";
 import { structuredData } from "./structured-data";
+
+// Re-read the calendar Sheet at most every 15 minutes (CALENDAR_REFRESH_SECONDS; this value
+// must be a plain number for Next.js).
+export const revalidate = 900;
 
 const DIRECTIONS =
   "https://www.google.com/maps/search/?api=1&query=The+Press+Club%2C+1119+21st+St%2C+Sacramento%2C+CA+95811";
 const PASO_UNIDO =
   "https://www.pasounido.com/classes?utm_source=social67&utm_medium=referral&utm_content=home";
 
-export default function Home() {
+export default async function Home() {
+  const rows = await loadCalendar();
+  const now = new Date();
+  const nights = rows && upcomingNights(rows, now);
+  const coming = rows && nextNight(rows, now);
   return (
     <>
       <script
         type="application/ld+json"
         // Escaping "<" keeps the data from ever closing the script tag early.
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+          __html: JSON.stringify(structuredData(nights)).replace(/</g, "\\u003c"),
         }}
       />
       <a className="skip-link" href="#main">
@@ -31,6 +42,7 @@ export default function Home() {
               <Image src="/Social67_white.png" alt="Social 67" width={1000} height={568} priority />
             </h1>
             <p className="tagline">Salsa &amp; bachata every Wednesday in Sacramento</p>
+            {coming && <NextNight {...coming} today={pacificNow(now).day} />}
             <p className="hero-facts">
               Lesson 7:30&nbsp;PM · Social 8:30–11:30&nbsp;PM · $12, lesson included
             </p>
@@ -85,6 +97,8 @@ export default function Home() {
             </a>
           </p>
         </section>
+
+        {nights && <Calendar months={byMonth(nights)} />}
 
         <section className="section section-highlight" aria-labelledby="paso-title">
           <h2 id="paso-title">Taking a Paso Unido course?</h2>

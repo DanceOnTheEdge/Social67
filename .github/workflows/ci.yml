@@ -26,11 +26,15 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run format:check
+      - run: npm test
+      # Without a calendar link: checks the "every Wednesday" fallback builds.
       - run: npm run build
 
   e2e:
     name: End-to-end and accessibility
     runs-on: ubuntu-latest
+    env:
+      CALENDAR_CSV_URL: file://${{ github.workspace }}/tests/fixtures/calendar.generated.csv
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -39,6 +43,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
+      - run: node scripts/test-calendar.mjs
       - run: npm run build
       - run: npm run test:e2e
       - uses: actions/upload-artifact@v4
