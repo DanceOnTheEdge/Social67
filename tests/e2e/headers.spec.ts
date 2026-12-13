@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 // Until social67.com points at Vercel (Slice S1.3), every response says "don't index", so the
 // *.vercel.app copies stay out of search results. Pages can't be framed by other sites.
 test("every response says noindex and carries the security headers", async ({ request }) => {
-  for (const path of ["/", "/no-such-page", "/Social67_white.png"]) {
+  for (const path of ["/", "/no-such-page", "/Social67_white.png", "/robots.txt"]) {
     const headers = (await request.get(path)).headers();
     expect(headers["x-robots-tag"], path).toBe("noindex, nofollow");
     expect(headers["x-frame-options"], path).toBe("DENY");

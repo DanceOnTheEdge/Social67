@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Poppins } from "next/font/google";
 
+import { SITE_URL } from "@/lib/site";
+
 import "./globals.css";
 
 // Same font as before. next/font serves it from our own site, so visitors' browsers no
@@ -11,20 +13,23 @@ const description =
   "Salsa and bachata every Wednesday at The Press Club in Midtown Sacramento. Lesson at 7:30 PM, social 8:30 to 11:30 PM. $12, lesson included.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://social67.com"),
+  metadataBase: new URL(SITE_URL),
   title: "Social 67 | Salsa & bachata every Wednesday in Sacramento",
   description,
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    url: "https://social67.com/",
+    siteName: "Social 67",
+    locale: "en_US",
+    url: "/",
     title: "Social 67 | Salsa & bachata every Wednesday",
     description:
       "Every Wednesday at The Press Club in Midtown Sacramento. Lesson 7:30 PM, social 8:30 to 11:30 PM. $12, lesson included.",
-    images: [
-      "https://res.cloudinary.com/dgwt1fgpw/video/upload/so_8,w_1200,h_630,c_fill,q_auto/v1753906902/Social67video_jscdrc.jpg",
-    ],
+    // The preview picture is src/app/opengraph-image.jpg (a frame of our own Social 67 video);
+    // its description is opengraph-image.alt.txt. The tab icons are icon.png, apple-icon.png
+    // and favicon.ico: resized copies of the Social 67 logo (decision 0002).
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
