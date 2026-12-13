@@ -1,8 +1,10 @@
 import Image from "next/image";
 
-import { HeroVideo } from "./hero-video";
+import { EVENTBRITE } from "@/lib/site";
 
-const EVENTBRITE = "https://www.eventbrite.com/o/social-67-110388883731";
+import { HeroVideo } from "./hero-video";
+import { structuredData } from "./structured-data";
+
 const DIRECTIONS =
   "https://www.google.com/maps/search/?api=1&query=The+Press+Club%2C+1119+21st+St%2C+Sacramento%2C+CA+95811";
 const PASO_UNIDO =
@@ -11,6 +13,13 @@ const PASO_UNIDO =
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        // Escaping "<" keeps the data from ever closing the script tag early.
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+        }}
+      />
       <a className="skip-link" href="#main">
         Skip to content
       </a>

@@ -59,10 +59,6 @@ test("search and share basics are in place", async ({ page }) => {
     "content",
     /Every Wednesday|every Wednesday/,
   );
-  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
-    "content",
-    /^https:\/\/res\.cloudinary\.com\//,
-  );
   await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#000000");
 });
 

@@ -1,13 +1,9 @@
 import type { NextConfig } from "next";
 
 import { contentSecurityPolicy } from "./src/lib/security/csp";
+import { isIndexable } from "./src/lib/site";
 
-/**
- * Search engines may index the site only when this is exactly "true". It is set in Vercel
- * when social67.com points at Vercel (Slice S1.3); until then the *.vercel.app copies stay
- * out of search results.
- */
-const indexable = process.env.NEXT_PUBLIC_SITE_INDEXABLE === "true";
+const indexable = isIndexable();
 
 const csp = contentSecurityPolicy({
   preview: process.env.VERCEL_ENV === "preview",
