@@ -27,6 +27,26 @@ Confirmed by the owner on December 12, 2026. Change them only when the owner con
 - Contact: info@social67.com
 - Links: Eventbrite, Instagram and Facebook (socialsix7), TikTok (@social67_), YouTube (@social67)
 
+## Editing the calendar
+
+The "Coming up" calendar and the hero's "Next social" line come from the Google Sheet
+**Social 67 — Wednesday calendar** (decision 0005). One row per Wednesday:
+
+| Column | What to put                                              |
+| ------ | -------------------------------------------------------- |
+| Date   | The Wednesday, e.g. 2027-01-06                           |
+| Status | `on` or `off` (`off` = no social that night)             |
+| Theme  | Optional, e.g. a theme night's name                      |
+| DJ     | Optional; "DJ" is added in front if you leave it out     |
+| Note   | Optional; on a night off, say why (e.g. "Holiday break") |
+
+- A Wednesday with no row is shown as a regular night. Add rows as far ahead as you like.
+- Changes show on social67.com within about 15 minutes.
+- If the Sheet can't be read, the site simply says "every Wednesday" as before.
+- The site reads the published CSV link stored in Vercel as `CALENDAR_CSV_URL`. If you ever
+  make a new Sheet, publish it (File → Share → Publish to web → the tab → CSV) and update that
+  variable.
+
 ## Rules
 
 - Real photos and videos of our own community only (the hero video is the Social 67 video on

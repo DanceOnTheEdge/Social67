@@ -260,3 +260,70 @@ a:hover {
   color: var(--muted);
   font-size: 0.9rem;
 }
+
+/* Calendar (Slice S2): the next social in the hero, and "Coming up" from the owner's Sheet. */
+.hero-next {
+  margin: 0.5rem 0 0.25rem;
+  font-weight: 600;
+}
+
+.hero-next strong {
+  color: var(--accent);
+}
+
+.month + .month {
+  margin-top: 1.75rem;
+}
+
+.month h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1.15rem;
+}
+
+.nights {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.night {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: 0.25rem 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--panel);
+  border-left: 4px solid var(--accent);
+  border-radius: 12px;
+}
+
+.night-date {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.night-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.night-title {
+  font-weight: 600;
+}
+
+.night-off {
+  border-left-color: #555;
+  color: var(--muted);
+}
+
+.night-off .night-date {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+@media (max-width: 26rem) {
+  .night {
+    grid-template-columns: 1fr;
+  }
+}

@@ -51,29 +51,27 @@ test("shared links show the preview picture with a description", async ({ page, 
   expect(res.headers()["content-type"]).toBe("image/jpeg");
 });
 
-test("search engines can read the weekly event, with only confirmed facts", async ({ page }) => {
+test("search engines can read the dated nights from the calendar", async ({ page }) => {
   await page.goto("/");
   const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
   expect(blocks).toHaveLength(1);
-  const data = JSON.parse(blocks[0]);
-  expect(data["@type"]).toBe("DanceEvent");
-  expect(data.eventSchedule).toMatchObject({
-    repeatFrequency: "P1W",
-    byDay: "https://schema.org/Wednesday",
-    startTime: "19:30",
-    endTime: "23:30",
-    scheduleTimezone: "America/Los_Angeles",
-  });
-  expect(data.location.name).toBe("The Press Club");
-  expect(data.location.address).toMatchObject({
+  const events = JSON.parse(blocks[0]);
+  // The test calendar lists one night on (the other is off): one dated event.
+  expect(events).toHaveLength(1);
+  const [event] = events;
+  expect(event["@type"]).toBe("DanceEvent");
+  expect(event.name).toBe("Social 67: Test Theme Night");
+  expect(event.startDate).toMatch(/^\d{4}-\d{2}-\d{2}T19:30:00-0[78]:00$/);
+  expect(event.endDate).toMatch(/T23:30:00-0[78]:00$/);
+  expect(event.performer).toEqual({ "@type": "Person", name: "DJ Test Spinner" });
+  expect(event.location.name).toBe("The Press Club");
+  expect(event.location.address).toMatchObject({
     streetAddress: "1119 21st St",
     addressLocality: "Sacramento",
     addressRegion: "CA",
     postalCode: "95811",
   });
-  expect(data.offers).toMatchObject({ price: "12", priceCurrency: "USD" });
-  expect(data.organizer.email).toBe("info@social67.com");
-  // No invented dates: dated nights come with the monthly calendar (Slice S2).
-  expect(data.startDate).toBeUndefined();
-  expect(JSON.stringify(data)).not.toContain("social67sac");
+  expect(event.offers).toMatchObject({ price: "12", priceCurrency: "USD" });
+  expect(event.organizer.email).toBe("info@social67.com");
+  expect(JSON.stringify(events)).not.toContain("social67sac");
 });
