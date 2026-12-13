@@ -3,9 +3,8 @@
 One page for [social67.com](https://social67.com): salsa and bachata every Wednesday in
 Sacramento.
 
-Right now social67.com is served by GitHub Pages from the plain `index.html` and `style.css`
-in this folder. The same page, rebuilt in Next.js in `src/app/`, is deployed to Vercel for
-previews; it takes over social67.com at the DNS switch (Slice S1.3, decision 0002).
+Next.js in `src/app/`, deployed by Vercel from `main` (decision 0004). Every pull request gets
+a Vercel preview link.
 
 ## Working on the Next.js site
 
@@ -38,7 +37,8 @@ Confirmed by the owner on December 12, 2026. Change them only when the owner con
 
 ## Domain
 
-`social67.com` is registered at Porkbun. Its DNS has four `A` records for the bare domain
-(185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153) and
-`www` → `danceontheedge.github.io`. Leave the email records (Google: MX, SPF, DKIM) alone.
-The old address, social67sac.com, is no longer ours: never link to it.
+`social67.com` is registered at Porkbun. Its DNS has two `A` records for the bare domain
+(216.150.1.1 and 216.150.16.1) and `www` → `be1e3d01f2eb3685.vercel-dns-016.com`, all pointing
+at Vercel; `www` redirects to social67.com. Leave the email records (Google: MX, SPF, DKIM) and
+the Google verification records alone. The old address, social67sac.com, is no longer ours:
+never link to it.
