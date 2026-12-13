@@ -1,0 +1,69 @@
+# Social 67: working rules for AI assistants
+
+Social 67 is Dance On The Edge's Wednesday salsa and bachata social in Sacramento. This repo
+is its website, **social67.com**. The owner is not a programmer: explain changes, choices and
+risks in plain English.
+
+The site's job is lean and purpose-driven: **get people to Wednesday nights**, and point
+beginners to Paso Unido courses. Ask the owner before adding sections or extra information.
+
+## Authority (read before changing anything)
+
+1. `docs/decisions/` — approved decisions; the highest number wins
+2. `docs/roadmap.md` — the approved slices and their order
+3. The owner's Google Drive records (the source of truth across assistants):
+   - Paso Unido & Social 67 — Programs & Operations (Social 67 facts and operations):
+     https://docs.google.com/document/d/1SDvl07VlSs7R1yFsCQD4FSPCGAo95KsUbitFnTNMosI/edit
+   - DOTE — Digital Ecosystem & Technology Architecture:
+     https://docs.google.com/document/d/1x06DhzJILI5oc3LlIooIJZvJh1DI7ebzi403adE-L1Q/edit
+4. The sister repo `DanceOnTheEdge/PasoUnido` (its `CLAUDE.md`, decisions and runbooks) for
+   shared conventions: tone, accessibility, analytics, email, Vercel.
+
+Conflicts or gaps: stop and ask the owner. Never infer facts from chat history. When the owner
+approves a new decision, add a new numbered file in `docs/decisions/`.
+
+## Current facts (owner-confirmed December 12, 2026)
+
+- Every Wednesday. Lesson 7:30 PM, social 8:30–11:30 PM. $12, lesson included. No waiver.
+- The Press Club in Midtown, 1119 21st St, Sacramento, CA 95811.
+- Paso Unido students get in free every Wednesday from the first to the last lesson of a course
+  they're registered in, lesson included. (The rule lives in the PasoUnido repo,
+  `src/lib/ecosystem/social67.ts`; its door list is in the Paso Unido staff area.)
+- Contact: info@social67.com. Links: Eventbrite, Instagram and Facebook (socialsix7),
+  TikTok (@social67_), YouTube (@social67).
+- Never say "#1". Never link to **social67sac.com**: the old domain is registered to nobody.
+
+Change a fact only when the owner confirms it, and update this list and a decision file.
+
+## Never, without explicit owner approval
+
+- Invent dates, prices, themes, DJs, instructors, testimonials or achievements.
+- Publish customer-facing policy or consent text. Published policies are never edited: add a
+  new version.
+- Add analytics, pixels or other trackers (they need an approved privacy policy first).
+- Change DNS. social67.com is at Porkbun: show the exact records first, then change only after
+  a yes. **Never touch the email records** (Google MX, SPF, DKIM, site verifications).
+- Deploy to production, commit to `main`, or merge. One small feature per branch → checks →
+  PR; the owner merges.
+- Alter the logo files.
+
+## Always
+
+- Images of people are real photos and videos of our own community only. No stock or
+  AI-generated people. The owner's media folder is `~/Documents/Social67` (outside this repo;
+  it also contains an AI-generated image, `u3665617619_…png`: never use it).
+- All motion respects `prefers-reduced-motion`. Pages work at 360px wide and by keyboard, and
+  meet WCAG 2.2 AA.
+- Secrets live only in hosting environment variables, never in this public repo. Never log
+  personal data; no names or emails in analytics.
+- Voice: fun, welcoming, professionally casual; well-placed humor, never reuse a joke.
+- Links to Paso Unido are tagged
+  `https://www.pasounido.com/classes?utm_source=social67&utm_medium=referral&utm_content=<where>`.
+
+## Today's setup
+
+Plain HTML and CSS (`index.html`, `style.css`) published by GitHub Pages from `main`, custom
+domain in `CNAME`. Slice S1 in `docs/roadmap.md` moves the site to Vercel + Next.js.
+
+Check a change locally with `python3 -m http.server 8000`, then open http://localhost:8000
+(test at 360px and desktop, keyboard and reduced motion).
