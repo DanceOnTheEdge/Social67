@@ -62,8 +62,13 @@ Change a fact only when the owner confirms it, and update this list and a decisi
 
 ## Today's setup
 
-Plain HTML and CSS (`index.html`, `style.css`) published by GitHub Pages from `main`, custom
-domain in `CNAME`. Slice S1 in `docs/roadmap.md` moves the site to Vercel + Next.js.
+Two copies live side by side until Slice S1.3 (decision 0002):
 
-Check a change locally with `python3 -m http.server 8000`, then open http://localhost:8000
-(test at 360px and desktop, keyboard and reduced motion).
+- **Live now:** the plain HTML page in the repo root (`index.html`, `style.css`), published by
+  GitHub Pages from `main`, custom domain in `CNAME`. Don't edit it; S1.3 removes it.
+- **The new site:** Next.js in `src/app/` (Node 26: `nvm use`), deployed by Vercel (project
+  `social67`). Preview links only until the DNS switch.
+
+Check a change locally with `npm run dev`, then open http://localhost:3000 (test at 360px and
+desktop, keyboard and reduced motion). Before a PR: `npm run lint`, `npm run typecheck`,
+`npm run format:check`, `npm run build` and `npm run test:e2e` (CI runs the same).
