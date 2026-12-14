@@ -62,3 +62,9 @@ The "Coming up" calendar and the hero's "Next social" line come from the Google 
 at Vercel; `www` redirects to social67.com. Leave the email records (Google: MX, SPF, DKIM) and
 the Google verification records alone. The old address, social67sac.com, is no longer ours:
 never link to it.
+
+## Measurement
+
+Google Analytics and the Meta Pixel run on social67.com only (decision 0007). Setup steps:
+[docs/runbooks/analytics.md](docs/runbooks/analytics.md). Visitors can turn measurement off at
+/privacy-choices.

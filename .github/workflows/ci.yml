@@ -35,6 +35,9 @@ jobs:
     runs-on: ubuntu-latest
     env:
       CALENDAR_CSV_URL: file://${{ github.workspace }}/tests/fixtures/calendar.generated.csv
+      # Test IDs: the tests make Google's and Meta's servers unreachable (playwright.config.ts).
+      NEXT_PUBLIC_GA_MEASUREMENT_ID: G-E2ETEST01
+      NEXT_PUBLIC_META_PIXEL_ID: "100000000000001"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
