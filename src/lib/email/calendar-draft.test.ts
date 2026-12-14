@@ -9,7 +9,6 @@ import type { ResendRequest } from "./resend";
 const live = {
   VERCEL_ENV: "production",
   RESEND_API_KEY: "re_test",
-  RESEND_SEGMENT_ID: "segment-1",
   RESEND_TOPIC_ID: "topic-1",
 };
 // The 25th of December, 9 AM Pacific: January's draft.
@@ -60,7 +59,7 @@ describe("next month's draft (decision 0009, S4.2)", () => {
     const draft = resend.calls[1].body!;
     expect(draft).toMatchObject({
       name: broadcastName("2027-01"),
-      segment_id: "segment-1",
+      segment_id: "e0471a79-b264-46b8-88a5-ef0754b4f65a", // "Dance On The Edge contacts"
       topic_id: "topic-1",
       from: "Social 67 <info@social67.com>",
       reply_to: "info@social67.com",
@@ -104,7 +103,7 @@ describe("next month's draft (decision 0009, S4.2)", () => {
     expect(failing.calls.map((c) => c.path)).not.toContain("/emails");
     expect(
       await createCalendarDraft(now, {
-        env: { ...live, RESEND_SEGMENT_ID: undefined },
+        env: { ...live, RESEND_TOPIC_ID: undefined },
         makeClient: fakeResend().make,
         load: sheet,
       }),

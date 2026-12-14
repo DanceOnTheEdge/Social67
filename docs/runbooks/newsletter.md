@@ -10,8 +10,10 @@
 - Wording: `src/content/newsletter.ts` (messages and welcome email) and the snippet (labels,
   consent line, thank-you). Change `NEWSLETTER_CONSENT_VERSION` whenever the consent line
   changes.
-- Resend: segment "Dance On The Edge newsletter", four topics, contact properties
-  `dote_consent` and `dote_source` (created December 14, 2026).
+- Resend: segment "Dance On The Edge contacts" (decision 0011), four topics, contact properties
+  `dote_consent` and `dote_source` (created December 14, 2026). The Social 67 calendar
+  sign-up shares the segment. **Always pick a topic when sending a broadcast to it**: without
+  one, it goes to everyone in the segment, calendar-only sign-ups included.
 
 ## Firewall rate limit (after the PR is merged, with the owner's yes)
 
@@ -25,7 +27,7 @@ Vercel → project `social67` → Firewall → Configure → New rule:
 
 1. On a page of www.danceontheedge.com (or the browser console there), send a sign-up with
    the test address `delivered@resend.dev` and one topic.
-2. In Resend: the contact is in the "Dance On The Edge newsletter" segment, opted in to that
+2. In Resend: the contact is in the "Dance On The Edge contacts" segment, opted in to that
    topic only, with `dote_consent` and `dote_source`; the welcome email shows as delivered.
 3. Delete the test contact in Resend.
 

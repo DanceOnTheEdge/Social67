@@ -1,7 +1,6 @@
 /**
  * Privacy Policy v1 (decision 0006): the site as it is today, with no analytics or trackers.
- * Published versions are never edited (CLAUDE.md). To change the policy, add a new version
- * below and list it in ./index.ts; this one stays online at /privacy/privacy-2026-12-13.
+ * Archived: kept as published (decision 0011), online at /privacy/privacy-2026-12-13.
  */
 export const PRIVACY_2026_12_13 = {
   version: "privacy-2026-12-13",
@@ -120,9 +119,10 @@ Privacy questions: info@social67.com
 } as const;
 
 /**
- * Privacy Policy v3 (decision 0009): adds the monthly calendar email sign-up (Resend), the
- * bot check (Vercel BotID) and the sign-up measurement. Published with the S4.1 PR; v1 and v2
- * stay online at their addresses.
+ * Privacy Policy v3, the current policy (decision 0009): adds the monthly calendar email
+ * sign-up (Resend), the bot check (Vercel BotID) and the sign-up measurement. Since decision
+ * 0011 it is edited in place, with the owner's approval: change `updated` to the day of the
+ * change. Git history keeps every earlier wording. v1 and v2 stay online, as published.
  */
 export const PRIVACY_2026_12_14_V3 = {
   version: "privacy-2026-12-14-v3",
@@ -145,7 +145,7 @@ Like every website, ours needs a few technical details to deliver the page, such
 
 ## The calendar email
 
-If you sign up for our monthly calendar email, we get your first name and email address, along with the date you signed up and which version of the sign-up wording you agreed to. We use them only to send you Social 67's calendar about once a month, and we don't add you to any other list.
+If you sign up for our monthly calendar email, we get your first name and email address, along with the date you signed up and which version of the sign-up wording you agreed to. We use them only to send you Social 67's calendar about once a month. Your address is kept with Dance On The Edge's other email contacts, but you only get the emails you signed up for: signing up for the calendar doesn't sign you up for anything else.
 
 **Resend** keeps the list and sends the email for us. We don't track whether you open the email or which links you click, though the links to our website carry a tag so we can tell a visit came from the email.
 
@@ -181,7 +181,7 @@ This website isn't meant for children under 13, and we don't knowingly collect t
 
 ## Changes
 
-If we change this policy, we'll publish a new version with a new date at the top. Earlier versions stay online at their own address.
+If we change this policy, we'll update this page and the date at the top.
 
 ## Contact
 

@@ -10,11 +10,10 @@ export const NEWSLETTER_CONSENT_VERSION = "dote-newsletter-2026-12-14";
 /** The only page allowed to call the endpoint from a browser (CORS). */
 export const NEWSLETTER_ORIGIN = "https://www.danceontheedge.com";
 
-/** Resend IDs (owner, December 14, 2026). Not secrets: they are useless without the API key. */
-export const NEWSLETTER_SEGMENT_ID = "e0471a79-b264-46b8-88a5-ef0754b4f65a";
-/** "Social 67 calendar": who the monthly calendar email goes to (decision 0009). */
-export const SOCIAL67_CALENDAR_SEGMENT_ID = "6f70a038-8371-4d07-b65d-09f22f225960";
-
+/**
+ * Topic IDs in Resend (owner, December 14, 2026). Not secrets: useless without the API key.
+ * The segment is the shared one in ./email-contacts.ts (decision 0011).
+ */
 export const NEWSLETTER_TOPICS = [
   {
     key: "events",
@@ -22,8 +21,8 @@ export const NEWSLETTER_TOPICS = [
     id: "2db11a0b-5ab7-453f-b488-ab0873c4df3b",
   },
   { key: "classes", label: "Salsa & bachata classes", id: "7120aa31-30cf-4b81-99b6-f25b13160eb3" },
-  // The same topic as the social67.com sign-up. Ticking it also joins the "Social 67
-  // calendar" segment, so the monthly calendar email reaches them (owner, Dec 14, 2026).
+  // The same topic as the social67.com sign-up: the monthly calendar email goes to this
+  // segment, labelled with this topic, so ticking it is what brings that email.
   { key: "social67", label: "Social 67 nights", id: "2a1afc51-f5b4-411c-a41b-1461ec5b7b3a" },
   {
     key: "volunteer",

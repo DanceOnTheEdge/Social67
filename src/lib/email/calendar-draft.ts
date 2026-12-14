@@ -1,3 +1,4 @@
+import { CONTACTS_SEGMENT_ID } from "@/content/email-contacts";
 import {
   calendarEmail,
   draftReadyNotice,
@@ -45,8 +46,8 @@ export async function createCalendarDraft(
     console.info(`calendar draft ${key}: not the live site, skipped`);
     return "skipped";
   }
-  const { RESEND_API_KEY, RESEND_SEGMENT_ID, RESEND_TOPIC_ID } = env;
-  if (!RESEND_API_KEY || !RESEND_SEGMENT_ID || !RESEND_TOPIC_ID) {
+  const { RESEND_API_KEY, RESEND_TOPIC_ID } = env;
+  if (!RESEND_API_KEY || !RESEND_TOPIC_ID) {
     console.error(`calendar draft ${key}: a RESEND_ setting is missing`);
     return "error";
   }
@@ -84,7 +85,7 @@ export async function createCalendarDraft(
       method: "POST",
       body: {
         name: email.name,
-        segment_id: RESEND_SEGMENT_ID,
+        segment_id: CONTACTS_SEGMENT_ID,
         topic_id: RESEND_TOPIC_ID,
         from: FROM,
         reply_to: REPLY_TO,

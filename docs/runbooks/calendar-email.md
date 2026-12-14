@@ -26,14 +26,16 @@ Done by Claude with the owner's yes. What exists:
    filter can file them).
 
 3. **Resend → Topics**: "Social 67 monthly calendar" (default opted out, so only people who
-   sign up get it). **Audience → Segments**: "Social 67 calendar" (added December 14, 2026:
-   a broadcast needs a segment, and this keeps Social 67's list apart from anyone else's in the
-   shared account). **Contacts → Properties**: `s67_consent` and `s67_source` (text).
+   sign up get it). **Audience → Segments**: "Dance On The Edge contacts" (since
+   December 14, 2026, decision 0011; it replaced the "Social 67 calendar" segment). A
+   broadcast needs a segment; the topic decides who in it gets the email, so the calendar
+   reaches only people opted in to "Social 67 monthly calendar". **Contacts → Properties**: `s67_consent` and `s67_source` (text).
 4. **Resend → API Keys**: "Social 67 site", full access (it adds contacts and, in S4.2,
    saves drafts). Resend can't limit a key to one list, so it could also reach Paso Unido's
    contacts in the shared account; only this site's code uses it.
 5. **Vercel → social67 → Environment Variables, Production only**: `RESEND_API_KEY`
-   (sensitive), `RESEND_TOPIC_ID` (the topic's id) and `RESEND_SEGMENT_ID` (the segment's id). If the key is ever lost or leaked:
+   (sensitive) and `RESEND_TOPIC_ID` (the topic's id). The segment's ID is in the code
+   (`src/content/email-contacts.ts`), not a setting. If the key is ever lost or leaked:
    make a new key in Resend, replace `RESEND_API_KEY`, redeploy, then delete the old key.
 6. **Google Analytics → Admin → Key events**: `calendar_signup` is a key event (added
    December 14, 2026, with the owner's yes; counted once per event).
@@ -49,8 +51,10 @@ segment, opted in to the topic, with `s67_consent` set. Then delete that contact
 
 ## Who's on the list
 
-Resend → Contacts, filtered to the segment "Social 67 calendar". To remove someone who asks: open the contact and
-delete it (or opt it out of the topic).
+Resend → Contacts, filtered to the segment "Dance On The Edge contacts": the calendar list
+is the contacts there opted in to the topic "Social 67 monthly calendar" (the segment also
+holds Dance On The Edge newsletter sign-ups). To remove someone who asks: opt them out of the
+topic, or delete the contact if they want off every list.
 
 ## The monthly draft (S4.2)
 
@@ -58,8 +62,8 @@ delete it (or opt it out of the topic).
 reads the calendar Sheet (fresh, not the 15-minute copy the page uses) and builds next month's
 email: every Wednesday, with the Sheet's theme, DJ and note, "No social" for nights off, and a
 regular night for any Wednesday the Sheet doesn't list. It saves it in Resend as a **draft
-broadcast** named `Social 67 calendar · YYYY-MM`, to the segment "Social 67 calendar", for
-people opted in to the topic. **Nothing is sent.** Then info@social67.com gets "Your <Month>
+broadcast** named `Social 67 calendar · YYYY-MM`, to the segment "Dance On The Edge contacts",
+labelled with the topic, so only people opted in to the topic get it. **Nothing is sent.** Then info@social67.com gets "Your <Month>
 calendar email is ready to check".
 
 **To send it:**

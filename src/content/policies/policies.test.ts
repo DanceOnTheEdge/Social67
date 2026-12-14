@@ -39,8 +39,16 @@ describe("Privacy Policy (decision 0006)", () => {
     expect(text).not.toMatch(/doesn't ask for your name or email|social67sac|#1|TODO|draft/i);
   });
 
-  it("never changes a published version (add a new one instead)", () => {
-    // If this fails, you edited published text: put it back and add a new version.
+  it("says calendar sign-ups share Dance On The Edge's contacts but get only the calendar (decision 0011)", () => {
+    const text = policyText(policyBlocks(currentPolicy()));
+    expect(text).toContain("Your address is kept with Dance On The Edge's other email contacts");
+    expect(text).toContain("signing up for the calendar doesn't sign you up for anything else");
+    expect(text).not.toContain("we don't add you to any other list");
+    expect(text).toContain("we'll update this page and the date at the top");
+  });
+
+  it("never changes an archived version (only the current one is edited)", () => {
+    // If this fails, you edited an archived version (v1 or v2): put it back.
     expect(sha256(policyVersion("privacy-2026-12-13")!.body)).toBe(
       "d41672116583a20854f425de1ed8ea271d8afd5270bb54ef78e5c05dbdb57c2a",
     );

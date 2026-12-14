@@ -1,12 +1,7 @@
 import { createHash } from "node:crypto";
 
-import {
-  NEWSLETTER_CONSENT_VERSION,
-  NEWSLETTER_SEGMENT_ID,
-  NEWSLETTER_TOPICS,
-  SOCIAL67_CALENDAR_SEGMENT_ID,
-  welcomeEmail,
-} from "@/content/newsletter";
+import { CONTACTS_SEGMENT_ID } from "@/content/email-contacts";
+import { NEWSLETTER_CONSENT_VERSION, NEWSLETTER_TOPICS, welcomeEmail } from "@/content/newsletter";
 import { newsletterWelcome } from "@/content/emails/newsletter-welcome";
 import { type ResendRequest, resendClient } from "@/lib/email/resend";
 
@@ -14,9 +9,10 @@ import type { NewsletterSignup } from "./request";
 
 /**
  * Adds someone to the Dance On The Edge newsletter (decision 0010): a contact in Resend in
- * the "Dance On The Edge newsletter" segment, opted in to the topics they ticked (and only
- * those: topics they left unticked are not touched), with the consent version. Ticking
- * "Social 67 nights" also joins the "Social 67 calendar" segment. Then a short welcome email.
+ * the shared "Dance On The Edge contacts" segment (decision 0011), opted in to the topics they ticked (and only
+ * those: topics they left unticked are not touched), with the consent version. Then a short
+ * welcome email. Ticking "Social 67 nights" (the calendar's topic) is all it takes to get the
+ * monthly calendar email.
  *
  * Only the live site (Vercel production) talks to Resend. Previews, local runs and tests use a
  * fake that changes nothing and sends nothing.
@@ -36,8 +32,6 @@ export async function subscribeNewsletter(
     return "error";
   }
   const resend = makeClient(env.RESEND_API_KEY);
-  const segments = [NEWSLETTER_SEGMENT_ID];
-  if (person.topics.includes("social67")) segments.push(SOCIAL67_CALENDAR_SEGMENT_ID);
   const topics = NEWSLETTER_TOPICS.filter((t) => person.topics.includes(t.key)).map((t) => ({
     id: t.id,
     subscription: "opt_in",
@@ -53,7 +47,7 @@ export async function subscribeNewsletter(
       body: {
         email: person.email,
         ...(person.firstName ? { first_name: person.firstName } : {}),
-        segments: segments.map((id) => ({ id })),
+        segments: [{ id: CONTACTS_SEGMENT_ID }],
         topics,
         properties,
       },
@@ -71,9 +65,7 @@ export async function subscribeNewsletter(
           method: "PATCH",
           body: { ...(person.firstName ? { first_name: person.firstName } : {}), properties },
         }),
-        ...(await Promise.all(
-          segments.map((id) => resend(`${contact}/segments/${id}`, { method: "POST" })),
-        )),
+        await resend(`${contact}/segments/${CONTACTS_SEGMENT_ID}`, { method: "POST" }),
         await resend(`${contact}/topics`, { method: "PATCH", body: { topics } }),
       ];
       if (!results.every((r) => r.ok)) {
