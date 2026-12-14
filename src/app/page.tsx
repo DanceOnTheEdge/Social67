@@ -5,6 +5,7 @@ import { byMonth, nextNight, pacificNow, upcomingNights } from "@/lib/calendar/n
 import { EVENTBRITE } from "@/lib/site";
 
 import { Calendar, NextNight } from "./calendar";
+import { Footer } from "./footer";
 import { HeroVideo } from "./hero-video";
 import { structuredData } from "./structured-data";
 
@@ -146,9 +147,7 @@ export default async function Home() {
         </section>
       </main>
 
-      <footer className="footer">
-        <p>© Social 67 · Sacramento, California</p>
-      </footer>
+      <Footer />
     </>
   );
 }

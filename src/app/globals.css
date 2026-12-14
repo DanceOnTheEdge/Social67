@@ -327,3 +327,51 @@ a:hover {
     grid-template-columns: 1fr;
   }
 }
+
+/* Privacy Policy (Slice S3.1): the published text, in the same look. */
+.site-bar {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 1.25rem 1.25rem 0;
+  font-weight: 600;
+}
+
+.policy {
+  padding-top: 1.5rem;
+}
+
+.policy h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(2rem, 6vw, 2.75rem);
+  line-height: 1.15;
+}
+
+.policy h2 {
+  margin: 2rem 0 0.75rem;
+  font-size: 1.35rem;
+}
+
+.policy .policy-meta {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.policy .policy-note {
+  padding: 0.75rem 1rem;
+  background: var(--panel);
+  border-left: 4px solid var(--accent);
+  border-radius: 12px;
+}
+
+.policy ul {
+  margin: 0 0 1rem;
+  padding-left: 1.5rem;
+}
+
+.policy li + li {
+  margin-top: 0.35rem;
+}
+
+.footer a {
+  color: var(--accent);
+}
