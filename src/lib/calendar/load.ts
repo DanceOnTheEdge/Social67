@@ -15,13 +15,20 @@ const GOOGLE_SHEETS = "https://docs.google.com/spreadsheets/";
  */
 export async function loadCalendar(
   url: string | undefined = process.env.CALENDAR_CSV_URL,
-  { onVercel = Boolean(process.env.VERCEL) }: { onVercel?: boolean } = {},
+  {
+    onVercel = Boolean(process.env.VERCEL),
+    fresh = false,
+  }: { onVercel?: boolean; fresh?: boolean } = {},
 ): Promise<SheetNight[] | null> {
   if (!url) return null;
   try {
     let csv: string;
     if (url.startsWith(GOOGLE_SHEETS)) {
-      const res = await fetch(url, { next: { revalidate: CALENDAR_REFRESH_SECONDS } });
+      // The page re-reads the Sheet every 15 minutes; the monthly email reads it fresh.
+      const res = await fetch(
+        url,
+        fresh ? { cache: "no-store" } : { next: { revalidate: CALENDAR_REFRESH_SECONDS } },
+      );
       if (!res.ok) throw new Error(`Google answered ${res.status}`);
       csv = await res.text();
     } else if (url.startsWith("file:") && !onVercel) {

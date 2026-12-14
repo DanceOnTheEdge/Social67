@@ -13,7 +13,11 @@ Approved by the owner, December 12, 2026. One small PR per step; the owner merge
 | **S3.2** | Google Analytics and the Meta Pixel (RSVP, directions and Paso Unido clicks as key events) with Privacy Policy v2 and a "Your privacy choices" page                                                   | Create the GA4 property and Meta Pixel; send the two IDs; approve v2                                               |
 | **S3.3** | Google Ad Grants readiness: check the grant's rules for paid events (decision 0008); the site says it's a Dance On The Edge program and where the $12 goes                                            | Confirm the nonprofit facts and approve the wording                                                                |
 | **S3.4** | Google Ads for social67.com on the grant: domain request, Analytics link, `rsvp_click` conversion, a Social 67 campaign (`docs/runbooks/ad-grants.md`)                                                | Google Ads access (a new chat); a yes to each step and every ad                                                    |
-| **S4**   | **Monthly calendar email**: sign-up form with consent; subscribers in a Resend audience; a draft built from the Sheet that the owner reviews and sends                                                | Approve the sign-up wording; yes to the Resend DNS records (on a `send.` subdomain, so Google email is unaffected) |
+| **S4**   | **Monthly calendar email**: sign-up form with consent; subscribers in a Resend segment; a draft built from the Sheet that the owner reviews and sends                                                 | Approve the sign-up wording; yes to the Resend DNS records (on a `send.` subdomain, so Google email is unaffected) |
 
-**Later, not planned yet:** more socials (Friday, Sunday, Saturday) once approved; shared code
+S4 is split in two: **S4.1** the sign-up form, Privacy Policy v3 and Resend; **S4.2** the
+draft of next month's email on the 25th. Both done December 2026.
+
+**Later, not planned yet:** buying a night pass on social67.com; a push to follow Social 67 on
+Instagram and Facebook (both owner wishes, December 13, 2026); more socials (Friday, Sunday, Saturday) once approved; shared code
 across Dance On The Edge sites once a third site exists.

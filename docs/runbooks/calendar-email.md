@@ -48,6 +48,41 @@ segment, opted in to the topic, with `s67_consent` set. Then delete that contact
 Resend → Contacts, filtered to the segment "Social 67 calendar". To remove someone who asks: open the contact and
 delete it (or opt it out of the topic).
 
-## The monthly draft
+## The monthly draft (S4.2)
 
-Built on the 25th (slice S4.2): steps for reviewing and sending will be added here.
+**What happens on the 25th.** At 9 AM Pacific, Vercel runs the schedule **calendar-draft**. It
+reads the calendar Sheet (fresh, not the 15-minute copy the page uses) and builds next month's
+email: every Wednesday, with the Sheet's theme, DJ and note, "No social" for nights off, and a
+regular night for any Wednesday the Sheet doesn't list. It saves it in Resend as a **draft
+broadcast** named `Social 67 calendar · YYYY-MM`, to the segment "Social 67 calendar", for
+people opted in to the topic. **Nothing is sent.** Then info@social67.com gets "Your <Month>
+calendar email is ready to check".
+
+**To send it:**
+
+1. Open [Resend → Broadcasts](https://resend.com/broadcasts) and choose
+   `Social 67 calendar · YYYY-MM`.
+2. Check the dates, themes and DJs against the Sheet. Use **Send test** to see it in your own
+   inbox.
+3. Press **Send**, or schedule it (for example, the 1st at 10 AM).
+
+You can edit the text in Resend's editor before sending; the next month starts fresh from the
+Sheet again.
+
+**If something's wrong:**
+
+- **The Sheet was wrong:** fix the Sheet, delete the draft in Resend, then run the schedule
+  again: Vercel → social67 → **Schedules** → calendar-draft → **Run**. It makes a new draft
+  (it never makes a second one while that month's draft exists).
+- **"The Sheet couldn't be read":** check the Sheet is still published to the web as CSV
+  (File → Share → Publish to web), then run the schedule again the same way.
+- **No email on the 25th:** Vercel → social67 → Schedules → calendar-draft shows each run; a
+  failed run is red, with details in the logs.
+
+**What the email always says** (`src/content/emails/calendar.ts`): lesson 7:30 PM, social
+8:30–11:30 PM, $12 with the lesson, The Press Club; RSVP on Eventbrite; Paso Unido courses
+(Wednesdays free during a course); Instagram and Facebook; why you're getting it and an
+**Unsubscribe** link; "a program of Dance On The Edge, a 501(c)(3) nonprofit"; and the postal
+address US law requires in every marketing email: **Social 67 · The Press Club, 1119 21st St,
+Sacramento, CA 95811** (owner, December 14, 2026). Changing that wording needs the owner's
+yes and a PR.
