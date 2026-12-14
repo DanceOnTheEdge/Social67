@@ -122,6 +122,18 @@ export default async function Home() {
           </p>
         </section>
 
+        {/* Google Ad Grants asks a nonprofit's site to say how fees support its programs
+            (decision 0008). Linked as /#fees. */}
+        <section id="fees" className="section" aria-labelledby="fees-title">
+          <h2 id="fees-title">Where your $12 goes</h2>
+          <p>
+            Social 67 is a program of Dance On The Edge, a <span className="nowrap">501(c)(3)</span>{" "}
+            nonprofit. Your $12 covers the night: the venue, the music and the lesson.
+            Whatever&apos;s left goes to Dance On The Edge&apos;s work growing Sacramento&apos;s
+            Latin dance community. Think of it as a donation you can dance to.
+          </p>
+        </section>
+
         <section className="section" aria-labelledby="follow-title">
           <h2 id="follow-title">Follow along</h2>
           <ul className="links">

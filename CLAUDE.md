@@ -32,6 +32,8 @@ approves a new decision, add a new numbered file in `docs/decisions/`.
 - Contact: info@social67.com. Links: Eventbrite, Instagram and Facebook (socialsix7),
   TikTok (@social67_), YouTube (@social67).
 - Never say "#1". Never link to **social67sac.com**: the old domain is registered to nobody.
+- Social 67 is a program of Dance On The Edge, a 501(c)(3) nonprofit, EIN 35-2862774
+  (owner-confirmed December 13, 2026). Don't publish an address for Dance On The Edge.
 
 Change a fact only when the owner confirms it, and update this list and a decision file.
 
@@ -77,6 +79,9 @@ from `main`. social67.com points at Vercel; `www` redirects to it (decision 0004
   `meta-ads` MCP connection. IDs are Vercel **Production-only** variables
   (`NEXT_PUBLIC_GA_MEASUREMENT_ID`, `NEXT_PUBLIC_META_PIXEL_ID`). Visitors opt out at
   `/privacy-choices`; Global Privacy Control always wins. Steps: `docs/runbooks/analytics.md`.
+- **Google Ad Grants** (decision 0008): social67.com says it's a nonprofit program and where
+  the $12 goes (`/#fees`), as the grant requires. Google Ads setup is slice S3.4; steps in
+  `docs/runbooks/ad-grants.md`.
 
 Check a change locally with `npm run dev`, then open http://localhost:3000 (test at 360px and
 desktop, keyboard and reduced motion). Before a PR: `npm run lint`, `npm run typecheck`,

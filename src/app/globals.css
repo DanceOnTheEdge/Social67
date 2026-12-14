@@ -393,3 +393,8 @@ a:hover {
 .footer p {
   margin: 0.25rem 0;
 }
+
+/* Keeps "501(c)(3)" and the EIN from splitting across lines (decision 0008). */
+.nowrap {
+  white-space: nowrap;
+}

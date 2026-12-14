@@ -42,6 +42,13 @@ const shared = {
     url: `${SITE_URL}/`,
     email: "info@social67.com",
     sameAs: socialLinks,
+    // Owner-confirmed December 13, 2026 (decision 0008). No address is published.
+    parentOrganization: {
+      "@type": "NGO",
+      name: "Dance On The Edge",
+      nonprofitStatus: "https://schema.org/Nonprofit501c3",
+      taxID: "35-2862774",
+    },
   },
 };
 
