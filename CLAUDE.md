@@ -89,6 +89,12 @@ from `main`. social67.com points at Vercel; `www` redirects to it (decision 0004
   `RESEND_API_KEY`, `RESEND_TOPIC_ID` and `RESEND_SEGMENT_ID` are Production-only. Steps:
   `docs/runbooks/calendar-email.md`.
 
+- **Dance On The Edge newsletter** (decision 0010): `POST /api/newsletter` takes sign-ups
+  from a Squarespace code block on www.danceontheedge.com (CORS allows only that origin) into
+  the Resend segment "Dance On The Edge newsletter", with a welcome email from
+  info@danceontheedge.com. Snippet: `docs/newsletter/squarespace-snippet.html`. Steps:
+  `docs/runbooks/newsletter.md`.
+
 Check a change locally with `npm run dev`, then open http://localhost:3000 (test at 360px and
 desktop, keyboard and reduced motion). Before a PR: `npm run lint`, `npm run typecheck`,
 `npm run format:check`, `npm run build` and `npm run test:e2e` (CI runs the same).
