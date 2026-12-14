@@ -10,18 +10,20 @@ export interface ResendResponse {
 
 export type ResendRequest = (
   path: string,
-  init: { method: "GET" | "POST" | "PATCH"; body?: unknown },
+  init: { method: "GET" | "POST" | "PATCH"; body?: unknown; idempotencyKey?: string },
 ) => Promise<ResendResponse>;
 
 const TIMEOUT_MS = 8000;
 
 export function resendClient(apiKey: string): ResendRequest {
-  return async (path, { method, body }) => {
+  return async (path, { method, body, idempotencyKey }) => {
     const response = await fetch(`https://api.resend.com${path}`, {
       method,
       headers: {
         Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json",
+        // Same key within 24 hours: Resend sends the email only once.
+        ...(idempotencyKey ? { "Idempotency-Key": idempotencyKey } : {}),
       },
       body: body === undefined ? undefined : JSON.stringify(body),
       signal: AbortSignal.timeout(TIMEOUT_MS),

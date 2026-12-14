@@ -1,0 +1,283 @@
+<!--
+  Dance On The Edge newsletter sign-up (decision 0010). Paste this whole block into a
+  Squarespace Code block on https://www.danceontheedge.com. It posts to
+  https://social67.com/api/newsletter, which only accepts pages on www.danceontheedge.com.
+  Wording: src/content/newsletter.ts. If the consent line changes, change
+  NEWSLETTER_CONSENT_VERSION there too.
+-->
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap"
+/>
+<style>
+  #dote-newsletter {
+    font-family: Lato, "Helvetica Neue", Arial, sans-serif;
+    color: #1a1a1a;
+    max-width: 520px;
+  }
+  #dote-newsletter * {
+    box-sizing: border-box;
+  }
+  #dote-newsletter form {
+    margin: 0;
+  }
+  #dote-newsletter .dn-field {
+    margin: 0 0 16px;
+  }
+  #dote-newsletter label,
+  #dote-newsletter legend {
+    font-weight: 700;
+    font-size: 16px;
+  }
+  #dote-newsletter .dn-optional {
+    font-weight: 400;
+    color: #555;
+  }
+  #dote-newsletter input[type="email"],
+  #dote-newsletter input[type="text"] {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 16px;
+    color: #1a1a1a;
+    background: #fff;
+    border: 1px solid #767676;
+    border-radius: 4px;
+  }
+  #dote-newsletter fieldset {
+    margin: 0 0 16px;
+    padding: 0;
+    border: 0;
+  }
+  #dote-newsletter legend {
+    padding: 0;
+    margin-bottom: 8px;
+  }
+  #dote-newsletter .dn-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 0 0 8px;
+    font-weight: 400;
+    cursor: pointer;
+  }
+  #dote-newsletter .dn-check input {
+    width: 20px;
+    height: 20px;
+    margin: 2px 0 0;
+    flex: none;
+    accent-color: #1b3355;
+  }
+  #dote-newsletter .dn-all {
+    font-weight: 700;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #ddd;
+  }
+  #dote-newsletter input:focus-visible,
+  #dote-newsletter button:focus-visible {
+    outline: 3px solid #1b3355;
+    outline-offset: 2px;
+  }
+  #dote-newsletter .dn-consent {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #444;
+    margin: 0 0 16px;
+  }
+  #dote-newsletter .dn-consent a {
+    color: #1b3355;
+    text-decoration: underline;
+  }
+  #dote-newsletter button {
+    font: inherit;
+    font-weight: 700;
+    font-size: 16px;
+    padding: 12px 24px;
+    min-height: 44px;
+    color: #fff;
+    background: #1b3355;
+    border: 0;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  #dote-newsletter button:hover {
+    background: #24436f;
+  }
+  #dote-newsletter button[disabled] {
+    opacity: 0.7;
+    cursor: wait;
+  }
+  #dote-newsletter .dn-error {
+    color: #b3261e;
+    font-weight: 700;
+    margin: 12px 0 0;
+  }
+  #dote-newsletter .dn-error:empty {
+    display: none;
+  }
+  #dote-newsletter .dn-thanks {
+    font-size: 18px;
+    line-height: 1.5;
+    padding: 16px;
+    border-left: 4px solid #1b3355;
+    background: #f3f5f9;
+    border-radius: 4px;
+  }
+  #dote-newsletter .dn-hp {
+    position: absolute !important;
+    left: -10000px !important;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+</style>
+
+<div id="dote-newsletter">
+  <form novalidate>
+    <div class="dn-field">
+      <label for="dn-email">Email</label>
+      <input
+        id="dn-email"
+        name="email"
+        type="email"
+        autocomplete="email"
+        required
+        maxlength="254"
+      />
+    </div>
+    <div class="dn-field">
+      <label for="dn-first-name">First name <span class="dn-optional">(optional)</span></label>
+      <input
+        id="dn-first-name"
+        name="firstName"
+        type="text"
+        autocomplete="given-name"
+        maxlength="50"
+      />
+    </div>
+    <fieldset>
+      <legend>What would you like to hear about?</legend>
+      <label class="dn-check dn-all"><input type="checkbox" id="dn-all" /> Select all</label>
+      <label class="dn-check"
+        ><input type="checkbox" name="topics" value="events" /> Free events &amp; Latin Dance
+        Market</label
+      >
+      <label class="dn-check"
+        ><input type="checkbox" name="topics" value="classes" /> Salsa &amp; bachata classes</label
+      >
+      <label class="dn-check"
+        ><input type="checkbox" name="topics" value="social67" /> Social 67 nights</label
+      >
+      <label class="dn-check"
+        ><input type="checkbox" name="topics" value="volunteer" /> Volunteer &amp; vendor
+        opportunities</label
+      >
+    </fieldset>
+    <!-- Honeypot: hidden from people, filled in by bots. -->
+    <div class="dn-hp" aria-hidden="true">
+      <label for="dn-website">Website</label>
+      <input id="dn-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+    <p class="dn-consent">
+      By signing up, you agree to get Dance On The Edge emails about the topics you pick. Every
+      email has a link to unsubscribe. <a href="/privacy-policy">Privacy Policy</a>
+    </p>
+    <button type="submit">Sign me up</button>
+    <p class="dn-error" role="alert"></p>
+  </form>
+  <p class="dn-thanks" tabindex="-1" hidden></p>
+</div>
+
+<script>
+  (function () {
+    var ENDPOINT = "https://social67.com/api/newsletter";
+    var root = document.getElementById("dote-newsletter");
+    if (!root || root.getAttribute("data-ready")) return;
+    root.setAttribute("data-ready", "1");
+    var form = root.querySelector("form");
+    var all = root.querySelector("#dn-all");
+    var topics = Array.prototype.slice.call(root.querySelectorAll('input[name="topics"]'));
+    var error = root.querySelector(".dn-error");
+    var thanks = root.querySelector(".dn-thanks");
+    var button = form.querySelector("button");
+
+    function syncAll() {
+      var ticked = topics.filter(function (t) {
+        return t.checked;
+      }).length;
+      all.checked = ticked === topics.length;
+      all.indeterminate = ticked > 0 && ticked < topics.length;
+    }
+    all.addEventListener("change", function () {
+      topics.forEach(function (t) {
+        t.checked = all.checked;
+      });
+      all.indeterminate = false;
+    });
+    topics.forEach(function (t) {
+      t.addEventListener("change", syncAll);
+    });
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      error.textContent = "";
+      var email = form.email.value.trim();
+      var chosen = topics
+        .filter(function (t) {
+          return t.checked;
+        })
+        .map(function (t) {
+          return t.value;
+        });
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        error.textContent = "Please enter your email address.";
+        form.email.focus();
+        return;
+      }
+      if (chosen.length === 0) {
+        error.textContent = "Please pick at least one thing you'd like to hear about.";
+        all.focus();
+        return;
+      }
+      button.disabled = true;
+      button.textContent = "Signing you up…";
+      fetch(ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: email,
+          firstName: form.firstName.value.trim(),
+          topics: chosen,
+          website: form.website.value,
+        }),
+      })
+        .then(function (response) {
+          return response.json().catch(function () {
+            return {};
+          });
+        })
+        .then(function (result) {
+          // Only show the server's own words; a network failure gets the general message.
+          if (!result || !result.ok) throw { server: (result && result.message) || "" };
+          var name = form.firstName.value.trim();
+          thanks.textContent =
+            "Thank you" +
+            (name ? ", " + name : "") +
+            "! You're on the list. A welcome email is on its way. If you don't see it, check your spam folder.";
+          form.hidden = true;
+          thanks.hidden = false;
+          thanks.focus();
+        })
+        .catch(function (err) {
+          error.textContent =
+            (err && err.server) ||
+            "Something went wrong, so you're not signed up yet. Please try again, or email info@danceontheedge.com.";
+          button.disabled = false;
+          button.textContent = "Sign me up";
+        });
+    });
+  })();
+</script>
