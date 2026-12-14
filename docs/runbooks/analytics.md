@@ -20,6 +20,9 @@ To check by hand: Admin → Property settings → the items above.
 
 ## Meta Pixel
 
+Claude can create it through the `meta-ads` MCP connection (Meta's ads server, added to
+Claude Code on December 13, 2026; it needs a new conversation after signing in). By hand:
+
 1. business.facebook.com → **Events Manager → Connect data sources → Web**, in the same
    business as Paso Unido. Name **Social 67**, website `https://social67.com`.
 2. Choose **Meta Pixel only** (set up manually; the site already has the code). Copy the

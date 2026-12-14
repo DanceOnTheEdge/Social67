@@ -67,6 +67,16 @@ Next.js in `src/app/` (Node 26: `nvm use`), deployed by Vercel (project `social6
 from `main`. social67.com points at Vercel; `www` redirects to it (decision 0004).
 `NEXT_PUBLIC_SITE_INDEXABLE=true` is set for production only, so previews stay out of search.
 
+- **Calendar:** from the owner's Google Sheet via `CALENDAR_CSV_URL` (decision 0005).
+- **Privacy Policy:** versions in `src/content/policies/` at `/privacy/<version>`; add a new
+  version for any change (decision 0006).
+- **Measurement** (decision 0007): Google Analytics property "Social 67" (`569460045`,
+  `G-RE8VPP0H0K`, account 329867577), managed with the GA4 Admin API (gcloud Application
+  Default Credentials, quota project `dote-analytics`); the Meta Pixel through the `meta-ads`
+  MCP connection. IDs are Vercel **Production-only** variables
+  (`NEXT_PUBLIC_GA_MEASUREMENT_ID`, `NEXT_PUBLIC_META_PIXEL_ID`). Visitors opt out at
+  `/privacy-choices`; Global Privacy Control always wins. Steps: `docs/runbooks/analytics.md`.
+
 Check a change locally with `npm run dev`, then open http://localhost:3000 (test at 360px and
 desktop, keyboard and reduced motion). Before a PR: `npm run lint`, `npm run typecheck`,
 `npm run format:check`, `npm run build` and `npm run test:e2e` (CI runs the same).
