@@ -5,8 +5,10 @@ import type { Signup } from "./form";
 
 /**
  * Adds someone to the monthly calendar email (decision 0009): a contact in Resend, in the
- * "Social 67 calendar" segment (who the monthly broadcast goes to) and opted in to the "Social 67
- * monthly calendar" topic (what unsubscribing turns off), with the consent version they agreed to. Joining is
+ * segment RESEND_SEGMENT_ID names ("Dance On The Edge newsletter", shared with the Dance On The
+ * Edge newsletter since decision 0010) and opted in to the "Social 67 monthly calendar" topic.
+ * The topic is what brings the monthly email (it reaches only people opted in to it) and what
+ * unsubscribing turns off. The contact records the consent version they agreed to. Joining is
  * the opt-in (no confirmation email, owner's choice).
  *
  * Only the live site (Vercel production) talks to Resend. Previews, local runs and tests use a

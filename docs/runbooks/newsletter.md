@@ -11,7 +11,9 @@
   consent line, thank-you). Change `NEWSLETTER_CONSENT_VERSION` whenever the consent line
   changes.
 - Resend: segment "Dance On The Edge newsletter", four topics, contact properties
-  `dote_consent` and `dote_source` (created December 14, 2026).
+  `dote_consent` and `dote_source` (created December 14, 2026). The Social 67 calendar
+  sign-up shares the segment. **Always pick a topic when sending a broadcast to it**: without
+  one, it goes to everyone in the segment, calendar-only sign-ups included.
 
 ## Firewall rate limit (after the PR is merged, with the owner's yes)
 

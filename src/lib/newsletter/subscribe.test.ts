@@ -6,7 +6,6 @@ import type { ResendRequest, ResendResponse } from "@/lib/email/resend";
 import { subscribeNewsletter } from "./subscribe";
 
 const NEWSLETTER = "e0471a79-b264-46b8-88a5-ef0754b4f65a";
-const S67_SEGMENT = "6f70a038-8371-4d07-b65d-09f22f225960";
 const EVENTS = "2db11a0b-5ab7-453f-b488-ab0873c4df3b";
 const S67_TOPIC = "2a1afc51-f5b4-411c-a41b-1461ec5b7b3a";
 const live = { VERCEL_ENV: "production", RESEND_API_KEY: "re_test" };
@@ -51,12 +50,12 @@ describe("adding someone to the Dance On The Edge newsletter (decision 0010)", (
     });
   });
 
-  it("adds Social 67 subscribers to the calendar segment too, and leaves out a blank name", async () => {
+  it("puts Social 67 subscribers in the same one segment, and leaves out a blank name", async () => {
     const resend = fakeResend(200, 200);
     const person = { email: "b@gmail.com", firstName: "", topics: ["social67" as const] };
     await subscribeNewsletter(person, live, resend.make);
     const body = resend.calls[0].body as Record<string, unknown>;
-    expect(body.segments).toEqual([{ id: NEWSLETTER }, { id: S67_SEGMENT }]);
+    expect(body.segments).toEqual([{ id: NEWSLETTER }]);
     expect(body.topics).toEqual([{ id: S67_TOPIC, subscription: "opt_in" }]);
     expect(body).not.toHaveProperty("first_name");
   });
@@ -79,8 +78,8 @@ describe("adding someone to the Dance On The Edge newsletter (decision 0010)", (
     expect((welcome.body as { text: string }).text).toContain("- Free events & Latin Dance Market");
   });
 
-  it("updates an existing contact: ticked topics opt in, both segments joined", async () => {
-    const resend = fakeResend(409, 200, 200, 200, 200, 200);
+  it("updates an existing contact: ticked topics opt in, the segment joined", async () => {
+    const resend = fakeResend(409, 200, 200, 200, 200);
     const person = {
       email: "c@gmail.com",
       firstName: "",
@@ -88,7 +87,7 @@ describe("adding someone to the Dance On The Edge newsletter (decision 0010)", (
     };
     expect(await subscribeNewsletter(person, live, resend.make)).toBe("ok");
     const contact = "/contacts/c%40gmail.com";
-    expect(resend.calls.slice(1, 5)).toEqual([
+    expect(resend.calls.slice(1, 4)).toEqual([
       {
         path: contact,
         method: "PATCH",
@@ -100,7 +99,6 @@ describe("adding someone to the Dance On The Edge newsletter (decision 0010)", (
         },
       },
       { path: `${contact}/segments/${NEWSLETTER}`, method: "POST" },
-      { path: `${contact}/segments/${S67_SEGMENT}`, method: "POST" },
       {
         path: `${contact}/topics`,
         method: "PATCH",
@@ -112,7 +110,7 @@ describe("adding someone to the Dance On The Edge newsletter (decision 0010)", (
         },
       },
     ]);
-    expect(resend.calls[5].path).toBe("/emails");
+    expect(resend.calls[4].path).toBe("/emails");
   });
 
   it("reports an error, and sends nothing, when Resend refuses the contact", async () => {
