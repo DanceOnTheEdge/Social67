@@ -3,9 +3,10 @@ import { parsePolicy } from "@/lib/policies/markdown";
 import { PRIVACY_2026_12_13, PRIVACY_2026_12_14, PRIVACY_2026_12_14_V3 } from "./privacy";
 
 /**
- * Published Privacy Policy versions, oldest first (decision 0006). Each stays online at a
- * permanent address, /privacy/<version>; /privacy shows the newest. To change the policy, add
- * a new version to the end of this list: never edit one that has been published.
+ * Privacy Policy versions, oldest first (decision 0006). Each stays online at a permanent
+ * address, /privacy/<version>; /privacy shows the newest. Since decision 0011 the newest is
+ * edited in place (with the owner's approval, and a new `updated` date); older versions are
+ * archived as published.
  */
 export interface PolicyDocument {
   version: string;

@@ -41,8 +41,9 @@ Change a fact only when the owner confirms it, and update this list and a decisi
 
 - Invent dates, prices, themes, DJs, instructors, testimonials or achievements. Calendar
   content (dates, themes, DJs, nights off) comes only from the owner's Sheet (decision 0005).
-- Publish customer-facing policy or consent text. Published policies are never edited: add a
-  new version.
+- Publish customer-facing policy or consent text. The current Privacy Policy is edited in
+  place (decision 0011): change its `updated` date; archived versions (v1, v2) stay as
+  published.
 - Add analytics, pixels or other trackers (they need an approved privacy policy first).
 - Change DNS. social67.com is at Porkbun: show the exact records first, then change only after
   a yes. **Never touch the email records** (Google MX, SPF, DKIM, site verifications).
@@ -70,8 +71,8 @@ from `main`. social67.com points at Vercel; `www` redirects to it (decision 0004
 `NEXT_PUBLIC_SITE_INDEXABLE=true` is set for production only, so previews stay out of search.
 
 - **Calendar:** from the owner's Google Sheet via `CALENDAR_CSV_URL` (decision 0005).
-- **Privacy Policy:** versions in `src/content/policies/` at `/privacy/<version>`; add a new
-  version for any change (decision 0006).
+- **Privacy Policy:** versions in `src/content/policies/` at `/privacy/<version>` (decision
+  0006). The current one is edited in place, with a new date (decision 0011).
 - **Measurement** (decision 0007): Google Analytics property "Social 67" (`569460045`,
   `G-RE8VPP0H0K`, account 329867577), managed with the GA4 Admin API (gcloud Application
   Default Credentials, quota project `dote-analytics`); the Meta Pixel "Social 67"
@@ -83,16 +84,17 @@ from `main`. social67.com points at Vercel; `www` redirects to it (decision 0004
   the $12 goes (`/#fees`), as the grant requires. Google Ads setup is slice S3.4; steps in
   `docs/runbooks/ad-grants.md`.
 - **Calendar email** (decision 0009): the home page sign-up adds people to Resend (segment
-  "Dance On The Edge newsletter", shared since decision 0010; topic "Social 67 monthly
-  calendar", which is what brings the email) from the live site only, with Vercel
+  "Dance On The Edge contacts", shared with every list since decision 0011; topic "Social 67
+  monthly calendar", which is what brings the email) from the live site only, with Vercel
   BotID. On the 25th at 9 AM Pacific the Vercel schedule `calendar-draft` saves next month's
   email as a Resend **draft** (never sent automatically) and emails info@social67.com.
-  `RESEND_API_KEY`, `RESEND_TOPIC_ID` and `RESEND_SEGMENT_ID` are Production-only. Steps:
+  `RESEND_API_KEY` and `RESEND_TOPIC_ID` are Production-only; the segment ID is in
+  `src/content/email-contacts.ts`. Steps:
   `docs/runbooks/calendar-email.md`.
 
 - **Dance On The Edge newsletter** (decision 0010): `POST /api/newsletter` takes sign-ups
   from a Squarespace code block on www.danceontheedge.com (CORS allows only that origin) into
-  the Resend segment "Dance On The Edge newsletter", with a welcome email from
+  the Resend segment "Dance On The Edge contacts", with a welcome email from
   info@danceontheedge.com. It is the one segment for every list: **every broadcast to it must
   carry a topic**, or it reaches people who signed up for something else. Snippet: `docs/newsletter/squarespace-snippet.html`. Steps:
   `docs/runbooks/newsletter.md`.

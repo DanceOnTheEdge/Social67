@@ -18,15 +18,8 @@ line, its messages and the welcome email) is approved when the owner merges the 
   to the topics they tick, and only those: topics they leave unticked are not changed. The
   topics are Free events & Latin Dance Market, Salsa & bachata classes, Social 67 nights
   (the existing "Social 67 monthly calendar" topic) and Volunteer & vendor opportunities.
-- **One segment for every list (owner, Dec 14, 2026).** This replaces 0009's "Social 67
-  calendar" segment. The social67.com calendar sign-up and the monthly calendar draft use the
-  "Dance On The Edge newsletter" segment too (`RESEND_SEGMENT_ID` holds its ID). Topics, not
-  segments, decide who gets what: all four topics default to opted out, so a broadcast
-  labelled with a topic reaches only the people who opted in to it. Ticking "Social 67 nights"
-  is therefore all it takes to get the monthly calendar email. **Every broadcast to this
-  segment must carry a topic**; one without a topic would reach everyone in it, including
-  people who only asked for the Social 67 calendar. The old "Social 67 calendar" segment is
-  retired once its contacts are moved and the live site uses the new ID.
+- **Social 67 nights (owner, Dec 14, 2026).** Ticking it also joins the **"Social 67
+  calendar"** segment, so the monthly calendar email (0009) reaches them.
 - **Who may call it.** CORS allows only `https://www.danceontheedge.com` (previews and local
   runs also allow localhost). The endpoint refuses sign-ups from any other origin.
 - **Bots and floods.** A hidden honeypot field (bots that fill it get a fake "ok"), five tries

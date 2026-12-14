@@ -11,12 +11,9 @@ export const NEWSLETTER_CONSENT_VERSION = "dote-newsletter-2026-12-14";
 export const NEWSLETTER_ORIGIN = "https://www.danceontheedge.com";
 
 /**
- * Resend IDs (owner, December 14, 2026). Not secrets: they are useless without the API key.
- * "Dance On The Edge newsletter" is the one segment for every list, the Social 67 calendar
- * included (its RESEND_SEGMENT_ID holds the same ID). Topics decide who gets which email.
+ * Topic IDs in Resend (owner, December 14, 2026). Not secrets: useless without the API key.
+ * The segment is the shared one in ./email-contacts.ts (decision 0011).
  */
-export const NEWSLETTER_SEGMENT_ID = "e0471a79-b264-46b8-88a5-ef0754b4f65a";
-
 export const NEWSLETTER_TOPICS = [
   {
     key: "events",

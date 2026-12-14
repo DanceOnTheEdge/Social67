@@ -5,12 +5,13 @@ import type { ResendRequest, ResendResponse } from "@/lib/email/resend";
 
 import { subscribe } from "./subscribe";
 
+// The shared "Dance On The Edge contacts" segment (decision 0011).
+const SEGMENT = "e0471a79-b264-46b8-88a5-ef0754b4f65a";
 const person = { firstName: "Maria", email: "maria@gmail.com" };
 const live = {
   VERCEL_ENV: "production",
   RESEND_API_KEY: "re_test",
   RESEND_TOPIC_ID: "topic-1",
-  RESEND_SEGMENT_ID: "segment-1",
 };
 const reply = (status: number): ResendResponse => ({ ok: status < 300, status, data: null });
 
@@ -45,7 +46,7 @@ describe("adding someone to the calendar email (decision 0009)", () => {
         body: {
           email: "maria@gmail.com",
           first_name: "Maria",
-          segments: [{ id: "segment-1" }],
+          segments: [{ id: SEGMENT }],
           topics: [{ id: "topic-1", subscription: "opt_in" }],
           properties: { s67_consent: CONSENT_VERSION, s67_source: "social67.com" },
         },
@@ -59,7 +60,7 @@ describe("adding someone to the calendar email (decision 0009)", () => {
     expect(resend.calls.map((c) => `${c.method} ${c.path}`)).toEqual([
       "POST /contacts",
       "PATCH /contacts/maria%40gmail.com",
-      "POST /contacts/maria%40gmail.com/segments/segment-1",
+      `POST /contacts/maria%40gmail.com/segments/${SEGMENT}`,
       "PATCH /contacts/maria%40gmail.com/topics",
     ]);
     expect(resend.calls[3].body).toEqual({ topics: [{ id: "topic-1", subscription: "opt_in" }] });
@@ -80,7 +81,7 @@ describe("adding someone to the calendar email (decision 0009)", () => {
     const log = vi.spyOn(console, "error").mockImplementation(() => {});
     const resend = fakeResend(200);
     expect(await subscribe(person, { VERCEL_ENV: "production" }, resend.make)).toBe("error");
-    expect(await subscribe(person, { ...live, RESEND_SEGMENT_ID: undefined }, resend.make)).toBe(
+    expect(await subscribe(person, { ...live, RESEND_TOPIC_ID: undefined }, resend.make)).toBe(
       "error",
     );
     expect(resend.calls).toEqual([]);

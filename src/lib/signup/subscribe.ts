@@ -1,3 +1,4 @@
+import { CONTACTS_SEGMENT_ID } from "@/content/email-contacts";
 import { CONSENT_VERSION } from "@/content/signup";
 import { type ResendRequest, resendClient } from "@/lib/email/resend";
 
@@ -5,8 +6,7 @@ import type { Signup } from "./form";
 
 /**
  * Adds someone to the monthly calendar email (decision 0009): a contact in Resend, in the
- * segment RESEND_SEGMENT_ID names ("Dance On The Edge newsletter", shared with the Dance On The
- * Edge newsletter since decision 0010) and opted in to the "Social 67 monthly calendar" topic.
+ * shared "Dance On The Edge contacts" segment (decision 0011) and opted in to the "Social 67 monthly calendar" topic.
  * The topic is what brings the monthly email (it reaches only people opted in to it) and what
  * unsubscribing turns off. The contact records the consent version they agreed to. Joining is
  * the opt-in (no confirmation email, owner's choice).
@@ -24,12 +24,12 @@ export async function subscribe(
   makeClient: (apiKey: string) => ResendRequest = resendClient,
 ): Promise<SubscribeResult> {
   if (env.VERCEL_ENV !== "production") return "ok"; // fake mode
-  if (!env.RESEND_API_KEY || !env.RESEND_TOPIC_ID || !env.RESEND_SEGMENT_ID) {
+  if (!env.RESEND_API_KEY || !env.RESEND_TOPIC_ID) {
     console.error("calendar sign-up: a RESEND_ setting is missing");
     return "error";
   }
   const resend = makeClient(env.RESEND_API_KEY);
-  const segmentId = env.RESEND_SEGMENT_ID;
+  const segmentId = CONTACTS_SEGMENT_ID;
   const topics = [{ id: env.RESEND_TOPIC_ID, subscription: "opt_in" }];
   const properties = { s67_consent: CONSENT_VERSION, s67_source: "social67.com" };
 
