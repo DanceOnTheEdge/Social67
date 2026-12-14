@@ -3,22 +3,36 @@
 Decision 0009. People sign up on the home page ("Get the calendar by email"); they become
 contacts in Resend, opted in to the topic **Social 67 monthly calendar**.
 
-## One-time setup (S4.1)
+## One-time setup (S4.1): done December 14, 2026
 
-Claude does each step with the owner's yes at that moment.
+Done by Claude with the owner's yes. What exists:
 
-1. **Resend → Domains → Add `social67.com`.** Open and click tracking off.
-2. **DNS at Porkbun**: add exactly the records Resend shows (on `send.social67.com` and
-   `resend._domainkey.social67.com`), and optionally DMARC: `_dmarc` TXT
-   `v=DMARC1; p=none; rua=mailto:info@social67.com`. Google's MX, SPF, DKIM and verification
-   records are never touched. Then **Verify** in Resend (minutes to a day).
-3. **Resend → Topics**: "Social 67 monthly calendar" (default: opted out, so only people who
+1. **Resend → Domains → `social67.com`** (us-east-1), open and click tracking off, sending
+   only.
+2. **DNS at Porkbun** (added December 14, 2026). Google's MX, SPF, DKIM and verification
+   records were not touched.
+
+   | Type    | Name                | Value                                             |
+   | ------- | ------------------- | ------------------------------------------------- |
+   | TXT     | `resend._domainkey` | Resend's DKIM key (`p=MIGf…`, as Resend shows it) |
+   | MX (10) | `send`              | `feedback-smtp.us-east-1.amazonses.com`           |
+   | TXT     | `send`              | `v=spf1 include:amazonses.com ~all`               |
+   | CNAME   | `rsend`             | `send.forge.rmta.net`                             |
+   | TXT     | `_dmarc`            | `v=DMARC1; p=none; rua=mailto:info@social67.com`  |
+
+   DMARC with `p=none` blocks nothing; it sends daily reports to info@social67.com (a Gmail
+   filter can file them).
+
+3. **Resend → Topics**: "Social 67 monthly calendar" (default opted out, so only people who
    sign up get it). **Contacts → Properties**: `s67_consent` and `s67_source` (text).
 4. **Resend → API Keys**: "Social 67 site", full access (it adds contacts and, in S4.2,
-   saves drafts).
-5. **Vercel → social67 → Environment Variables, Production only**: `RESEND_API_KEY` (the key,
-   sensitive) and `RESEND_TOPIC_ID` (the topic's id).
-6. **Google Analytics → Admin → Key events**: mark `calendar_signup` once it has appeared.
+   saves drafts). Resend can't limit a key to one list, so it could also reach Paso Unido's
+   contacts in the shared account; only this site's code uses it.
+5. **Vercel → social67 → Environment Variables, Production only**: `RESEND_API_KEY`
+   (sensitive) and `RESEND_TOPIC_ID` (the topic's id). If the key is ever lost or leaked:
+   make a new key in Resend, replace `RESEND_API_KEY`, redeploy, then delete the old key.
+6. **Still to do after the merge — Google Analytics → Admin → Key events**: mark
+   `calendar_signup` once it has appeared (with the owner's yes).
 
 ## Checking it works (after the S4.1 merge)
 
