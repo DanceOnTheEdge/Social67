@@ -3,6 +3,8 @@ import { Poppins } from "next/font/google";
 
 import { SITE_URL } from "@/lib/site";
 
+import { Analytics } from "./analytics";
+
 import "./globals.css";
 
 // Same font as before. next/font serves it from our own site, so visitors' browsers no
@@ -39,7 +41,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en">
-      <body className={poppins.className}>{children}</body>
+      <body className={poppins.className}>
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }

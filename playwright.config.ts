@@ -18,6 +18,13 @@ export default defineConfig({
   use: {
     baseURL: `http://localhost:${PORT}`,
     trace: "retain-on-failure",
+    // Google Analytics and the Meta Pixel run with test IDs, and their servers are made
+    // unreachable here, so nothing ever leaves the machine.
+    launchOptions: {
+      args: [
+        "--host-resolver-rules=MAP www.googletagmanager.com 127.0.0.1, MAP connect.facebook.net 127.0.0.1, MAP www.google-analytics.com 127.0.0.1, MAP region1.google-analytics.com 127.0.0.1, MAP www.facebook.com 127.0.0.1, MAP www.google.com 127.0.0.1",
+      ],
+    },
   },
   projects: [
     {
@@ -36,7 +43,11 @@ export default defineConfig({
     command: process.env.CI
       ? `npm run start -- -p ${PORT}`
       : `node scripts/test-calendar.mjs && npm run build && npm run start -- -p ${PORT}`,
-    env: { CALENDAR_CSV_URL },
+    env: {
+      CALENDAR_CSV_URL,
+      NEXT_PUBLIC_GA_MEASUREMENT_ID: "G-E2ETEST01",
+      NEXT_PUBLIC_META_PIXEL_ID: "100000000000001",
+    },
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,

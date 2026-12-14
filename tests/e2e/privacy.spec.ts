@@ -2,11 +2,11 @@ import { expect, test } from "@playwright/test";
 
 test("the home page footer links to the Privacy Policy", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("contentinfo").getByRole("link", { name: "Privacy" }).click();
+  await page.getByRole("contentinfo").getByRole("link", { name: "Privacy", exact: true }).click();
   await expect(page).toHaveURL(/\/privacy$/);
   await expect(page.getByRole("heading", { level: 1, name: "Privacy Policy" })).toBeVisible();
   await expect(
-    page.getByText("Last updated: December 13, 2026 · Version privacy-2026-12-13"),
+    page.getByText("Last updated: December 14, 2026 · Version privacy-2026-12-14"),
   ).toBeVisible();
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/privacy$/);
   await expect(page.getByRole("note")).toHaveCount(0);
@@ -28,6 +28,10 @@ test("the Privacy Policy has a skip link and a way home, by keyboard", async ({ 
 test("each version keeps a permanent address; others are not found", async ({ page }) => {
   await page.goto("/privacy/privacy-2026-12-13");
   await expect(page.getByRole("heading", { level: 1, name: "Privacy Policy" })).toBeVisible();
+  await expect(page.getByRole("note")).toContainText("This is an earlier version");
+  await page.getByRole("link", { name: "Read the current version" }).click();
+  await expect(page).toHaveURL(/\/privacy$/);
+  await page.goto("/privacy/privacy-2026-12-13");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     "href",
     /\/privacy\/privacy-2026-12-13$/,

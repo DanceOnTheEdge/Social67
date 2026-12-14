@@ -375,3 +375,21 @@ a:hover {
 .footer a {
   color: var(--accent);
 }
+
+/* Your privacy choices (Slice S3.2). */
+.choice {
+  margin: 0 0 1rem;
+  padding: 1rem;
+  background: var(--panel);
+  border-left: 4px solid var(--accent);
+  border-radius: 12px;
+}
+
+.choice button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.footer p {
+  margin: 0.25rem 0;
+}
