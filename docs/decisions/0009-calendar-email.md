@@ -26,8 +26,8 @@ owner merges S4.2.
 - **Bots and typos.** Vercel BotID checks each sign-up invisibly (no puzzle), on Vercel only.
   Names that look like links or markup are refused, and so are email domains that can't
   receive mail (ported from Paso Unido). No personal data is ever logged.
-- **Measurement.** A successful sign-up sends `calendar_signup` to Google Analytics (to be
-  marked a key event) and `CalendarSignup` to the Meta Pixel, never the name or email. It is
+- **Measurement.** A successful sign-up sends `calendar_signup` to Google Analytics (a key
+  event since December 14, 2026) and `CalendarSignup` to the Meta Pixel, never the name or email. It is
   a good conversion for Google Ad Grants (slice S3.4).
 - **Sender.** Emails come from **Social 67 <info@social67.com>** with replies to
   info@social67.com. social67.com is added to Resend, with its records on `send.social67.com`
