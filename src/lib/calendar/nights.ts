@@ -77,6 +77,28 @@ export function upcomingNights(rows: readonly SheetNight[], now: Date): Night[] 
   return nights;
 }
 
+/** "YYYY-MM" of the month after the one it is now in Sacramento. */
+export function nextMonthKey(now: Date): string {
+  const [y, m] = pacificNow(now).day.split("-").map(Number);
+  return fromUtc(Date.UTC(y, m, 1)).slice(0, 7); // month index m is next month (0-based)
+}
+
+/** Every Wednesday of a month ("YYYY-MM"), with the Sheet merged in (for the monthly email). */
+export function nightsInMonth(rows: readonly SheetNight[], key: string): Night[] {
+  const byDate = new Map(rows.map((r) => [r.date, r]));
+  const [y, m] = key.split("-").map(Number);
+  const first = Date.UTC(y, m - 1, 1);
+  const firstWednesday = first + ((3 - new Date(first).getUTCDay() + 7) % 7) * DAY_MS;
+  const nights: Night[] = [];
+  for (let ms = firstWednesday; fromUtc(ms).startsWith(key); ms += WEEK_MS) {
+    nights.push(night(fromUtc(ms), byDate));
+  }
+  return nights;
+}
+
+/** "January 2027" for "2027-01". */
+export const monthName = (key: string) => monthLabel.format(toUtc(`${key}-01`));
+
 /** The next night that's on, and the nights off before it (the coming Wednesday first). */
 export function nextNight(
   rows: readonly SheetNight[],

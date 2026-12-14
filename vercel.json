@@ -1,4 +1,16 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "nextjs"
+  "framework": "nextjs",
+  "functions": {
+    "src/app/api/calendar-draft/route.ts": {
+      "experimentalTriggers": [{ "type": "schedule/v1beta" }]
+    }
+  },
+  "schedules": {
+    "calendar-draft": {
+      "schedule": "0 9 25 * *",
+      "timezone": "America/Los_Angeles",
+      "function": "api/calendar-draft"
+    }
+  }
 }

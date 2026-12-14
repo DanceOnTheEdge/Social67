@@ -35,6 +35,15 @@ owner merges S4.2.
   tracking stay **off** in Resend (Privacy Policy v3 says so).
 - **Privacy Policy v3** describes the form, Resend, the bot check and the sign-up
   measurement. v1 and v2 stay online unchanged.
-- **The draft (S4.2).** On the 25th at 9 AM Pacific, a scheduled job builds next month's
-  email from the Sheet and saves it in Resend as a **draft**. Nothing is ever sent
-  automatically: the owner reviews it and presses send.
+- **The draft (S4.2).** On the 25th at 9 AM Pacific, a scheduled job (Vercel Schedules, a
+  private function with no public address) builds next month's email from the Sheet and saves
+  it in Resend as a **draft** broadcast to the segment "Social 67 calendar", for people opted
+  in to the topic. Nothing is ever sent automatically: the owner reviews it and presses send.
+  At most one draft per month. If the Sheet can't be read, no draft is made and the owner is
+  told. Each run emails info@social67.com.
+- **Postal address** (owner, December 14, 2026). US law (CAN-SPAM) requires a postal address
+  in every marketing email. The email shows **Social 67 · The Press Club, 1119 21st St,
+  Sacramento, CA 95811**. No address for Dance On The Edge is published.
+- **From** "Social 67 <info@social67.com>", replies to info@social67.com. No open or click
+  tracking (social67.com's Resend settings); links carry `utm_medium=email` and
+  `utm_campaign=calendar-YYYY-MM`.
