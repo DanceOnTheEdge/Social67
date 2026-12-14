@@ -18,23 +18,26 @@ Created with the Admin API (an idempotent script run by Claude with the owner's 
 
 To check by hand: Admin → Property settings → the items above.
 
-## Meta Pixel
+## Meta Pixel (done December 13, 2026)
 
-Claude can create it through the `meta-ads` MCP connection (Meta's ads server, added to
-Claude Code on December 13, 2026; it needs a new conversation after signing in). By hand:
+Created through the `meta-ads` MCP connection (Meta's ads server) with the owner's approval:
 
-1. business.facebook.com → **Events Manager → Connect data sources → Web**, in the same
-   business as Paso Unido. Name **Social 67**, website `https://social67.com`.
-2. Choose **Meta Pixel only** (set up manually; the site already has the code). Copy the
-   **Pixel ID** (a long number).
-3. In the Pixel's **Settings**: turn **off** "Automatic advanced matching" and "Track events
-   automatically without code".
+- Pixel **Social 67**, ID **1486534059641067** (public: it appears in every page).
+- Owned by the **Social 67** business (1645166312800498) and connected to its ad account
+  **Social 67 Ads** (1604677144704508). Paso Unido's Pixels stay in the Paso Unido business.
+- Automatic advanced matching: **off** (checked after creation).
+- "Track events automatically without code": the site's code turns it off for this Pixel
+  (`fbq("set", "autoConfig", false, …)` in `src/lib/measure/track.ts`). For a belt-and-braces
+  setting, switch it off too in Events Manager → the Pixel → **Settings**.
+
+To check by hand: business.facebook.com → Events Manager → **Social 67** → Settings. After the
+first production deployment, **Test events** shows page views and the three click events.
 
 ## Vercel
 
 Project `social67` → Settings → Environment Variables, **Production only**:
 
-- `NEXT_PUBLIC_GA_MEASUREMENT_ID` = the `G-` ID
-- `NEXT_PUBLIC_META_PIXEL_ID` = the Pixel ID
+- `NEXT_PUBLIC_GA_MEASUREMENT_ID` = `G-RE8VPP0H0K` (added December 13, 2026)
+- `NEXT_PUBLIC_META_PIXEL_ID` = `1486534059641067` (added December 13, 2026)
 
 They take effect on the next production deployment (merging the PR does that).

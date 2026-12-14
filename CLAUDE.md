@@ -72,8 +72,9 @@ from `main`. social67.com points at Vercel; `www` redirects to it (decision 0004
   version for any change (decision 0006).
 - **Measurement** (decision 0007): Google Analytics property "Social 67" (`569460045`,
   `G-RE8VPP0H0K`, account 329867577), managed with the GA4 Admin API (gcloud Application
-  Default Credentials, quota project `dote-analytics`); the Meta Pixel through the `meta-ads`
-  MCP connection. IDs are Vercel **Production-only** variables
+  Default Credentials, quota project `dote-analytics`); the Meta Pixel "Social 67"
+  (`1486534059641067`, in the Social 67 business with ad account Social 67 Ads) through the
+  `meta-ads` MCP connection. IDs are Vercel **Production-only** variables
   (`NEXT_PUBLIC_GA_MEASUREMENT_ID`, `NEXT_PUBLIC_META_PIXEL_ID`). Visitors opt out at
   `/privacy-choices`; Global Privacy Control always wins. Steps: `docs/runbooks/analytics.md`.
 

@@ -18,3 +18,8 @@ merges the S3.2 PR, which also publishes Privacy Policy v2.
   signals and ad personalization are off. No names or emails, ever (there are no forms).
 - **In Google Analytics** (property "Social 67", `G-RE8VPP0H0K`). The three clicks are key events; data retention is 14 months (as
   Privacy Policy v2 says).
+- **In Meta** (Pixel "Social 67", `1486534059641067`). It lives in the **Social 67** business
+  and is connected to the **Social 67 Ads** ad account, where Social 67's ads will run (the
+  owner chose this over Paso Unido's business on December 13, 2026; the two sites' numbers
+  stay separate either way). Automatic advanced matching is off; the site's code also turns
+  off Meta's automatic event tracking (`autoConfig`).
