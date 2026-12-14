@@ -82,6 +82,9 @@ from `main`. social67.com points at Vercel; `www` redirects to it (decision 0004
 - **Google Ad Grants** (decision 0008): social67.com says it's a nonprofit program and where
   the $12 goes (`/#fees`), as the grant requires. Google Ads setup is slice S3.4; steps in
   `docs/runbooks/ad-grants.md`.
+- **Calendar email** (decision 0009): the home page sign-up adds people to Resend (topic "Social
+  67 monthly calendar") from the live site only, with Vercel BotID; `RESEND_API_KEY` and
+  `RESEND_TOPIC_ID` are Production-only. Steps: `docs/runbooks/calendar-email.md`.
 
 Check a change locally with `npm run dev`, then open http://localhost:3000 (test at 360px and
 desktop, keyboard and reduced motion). Before a PR: `npm run lint`, `npm run typecheck`,

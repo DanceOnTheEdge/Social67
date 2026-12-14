@@ -6,7 +6,7 @@ test("the home page footer links to the Privacy Policy", async ({ page }) => {
   await expect(page).toHaveURL(/\/privacy$/);
   await expect(page.getByRole("heading", { level: 1, name: "Privacy Policy" })).toBeVisible();
   await expect(
-    page.getByText("Last updated: December 14, 2026 · Version privacy-2026-12-14"),
+    page.getByText("Last updated: December 15, 2026 · Version privacy-2026-12-15"),
   ).toBeVisible();
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/privacy$/);
   await expect(page.getByRole("note")).toHaveCount(0);

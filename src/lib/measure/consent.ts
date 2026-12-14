@@ -69,3 +69,7 @@ export const META_EVENT: Record<LinkEvent, string> = {
   directions_click: "DirectionsClick",
   paso_unido_click: "PasoUnidoClick",
 };
+
+/** A calendar email sign-up (decision 0009), reported after it succeeds. */
+export const SIGNUP_EVENT = "calendar_signup";
+export const META_SIGNUP_EVENT = "CalendarSignup";

@@ -10,8 +10,10 @@ import {
   linkEvent,
   measurementAllowed,
   META_EVENT,
+  META_SIGNUP_EVENT,
   readCookie,
   safeLocation,
+  SIGNUP_EVENT,
   TRACKING_COOKIE,
 } from "./consent";
 
@@ -134,6 +136,20 @@ export function trackClick(target: EventTarget | null) {
   }
   if (META_ID && win.fbq) win.fbq("trackCustom", META_EVENT[name]);
   announce(name);
+}
+
+/**
+ * Reports a calendar email sign-up (decision 0009): the event name only, never the name or
+ * email. A Google Analytics key event; a custom event in Meta.
+ */
+export function trackSignup() {
+  if (!browserAllowed()) return;
+  installTools();
+  const win = w();
+  setGaPage();
+  if (GA_ID && win.gtag) win.gtag("event", SIGNUP_EVENT);
+  if (META_ID && win.fbq) win.fbq("trackCustom", META_SIGNUP_EVENT);
+  announce(SIGNUP_EVENT);
 }
 
 /** The visitor's choice on /privacy-choices. Turning it off also clears the tools' cookies. */
