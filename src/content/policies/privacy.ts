@@ -124,10 +124,10 @@ Privacy questions: info@social67.com
  * bot check (Vercel BotID) and the sign-up measurement. Published with the S4.1 PR; v1 and v2
  * stay online at their addresses.
  */
-export const PRIVACY_2026_12_15 = {
-  version: "privacy-2026-12-15",
+export const PRIVACY_2026_12_14_V3 = {
+  version: "privacy-2026-12-14-v3",
   title: "Privacy Policy",
-  updated: "December 15, 2026",
+  updated: "December 14, 2026",
   body: `Social 67 is the Wednesday salsa and bachata social of Dance On The Edge, a nonprofit based in Sacramento, California. This policy explains what information we get when you visit social67.com or come to a Social 67 night, what we do with it, and your choices.
 
 ## On this website

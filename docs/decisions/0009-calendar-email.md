@@ -13,12 +13,15 @@ owner merges S4.2.
   The form asks for a **first name and email** and says what you're agreeing to; each contact
   records the version of that wording (`CONSENT_VERSION` in `src/content/signup.ts`: change it
   whenever the wording changes).
-- **Where the list lives.** Contacts in Resend (Dance On The Edge's account), opted in to the
-  topic **"Social 67 monthly calendar"**, with the properties `s67_consent` and `s67_source`.
+- **Where the list lives.** Contacts in Resend (Dance On The Edge's account), in the segment
+  **"Social 67 calendar"** (who the monthly email goes to) and opted in to the topic **"Social
+  67 monthly calendar"** (what unsubscribing turns off), with the properties `s67_consent` and
+  `s67_source`.
   Unsubscribing (the link in every email) leaves only that topic. No list is kept anywhere
   else. Signing up again after unsubscribing is a new opt-in.
 - **Only the live site writes to Resend.** Previews, local runs and tests use a fake that
-  changes nothing. `RESEND_API_KEY` and `RESEND_TOPIC_ID` are Vercel variables for
+  changes nothing. `RESEND_API_KEY`, `RESEND_TOPIC_ID` and `RESEND_SEGMENT_ID` are Vercel
+  variables for
   **Production only**.
 - **Bots and typos.** Vercel BotID checks each sign-up invisibly (no puzzle), on Vercel only.
   Names that look like links or markup are refused, and so are email domains that can't

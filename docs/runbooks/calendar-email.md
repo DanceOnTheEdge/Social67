@@ -1,7 +1,9 @@
 # The monthly calendar email (Slice S4)
 
 Decision 0009. People sign up on the home page ("Get the calendar by email"); they become
-contacts in Resend, opted in to the topic **Social 67 monthly calendar**.
+contacts in Resend, in the segment **Social 67 calendar** and opted in to the topic **Social 67
+monthly calendar**. The monthly email goes to the segment; the topic is what unsubscribing
+turns off.
 
 ## One-time setup (S4.1): done December 14, 2026
 
@@ -24,24 +26,26 @@ Done by Claude with the owner's yes. What exists:
    filter can file them).
 
 3. **Resend → Topics**: "Social 67 monthly calendar" (default opted out, so only people who
-   sign up get it). **Contacts → Properties**: `s67_consent` and `s67_source` (text).
+   sign up get it). **Audience → Segments**: "Social 67 calendar" (added December 14, 2026:
+   a broadcast needs a segment, and this keeps Social 67's list apart from anyone else's in the
+   shared account). **Contacts → Properties**: `s67_consent` and `s67_source` (text).
 4. **Resend → API Keys**: "Social 67 site", full access (it adds contacts and, in S4.2,
    saves drafts). Resend can't limit a key to one list, so it could also reach Paso Unido's
    contacts in the shared account; only this site's code uses it.
 5. **Vercel → social67 → Environment Variables, Production only**: `RESEND_API_KEY`
-   (sensitive) and `RESEND_TOPIC_ID` (the topic's id). If the key is ever lost or leaked:
+   (sensitive), `RESEND_TOPIC_ID` (the topic's id) and `RESEND_SEGMENT_ID` (the segment's id). If the key is ever lost or leaked:
    make a new key in Resend, replace `RESEND_API_KEY`, redeploy, then delete the old key.
 6. **Still to do after the merge — Google Analytics → Admin → Key events**: mark
    `calendar_signup` once it has appeared (with the owner's yes).
 
 ## Checking it works (after the S4.1 merge)
 
-Sign up on social67.com with your own address. In Resend → Contacts you should see it, opted
-in to the topic, with `s67_consent` set. Then delete that contact if you like.
+Sign up on social67.com with your own address. In Resend → Contacts you should see it, in the
+segment, opted in to the topic, with `s67_consent` set. Then delete that contact if you like.
 
 ## Who's on the list
 
-Resend → Contacts, filtered to the topic. To remove someone who asks: open the contact and
+Resend → Contacts, filtered to the segment "Social 67 calendar". To remove someone who asks: open the contact and
 delete it (or opt it out of the topic).
 
 ## The monthly draft

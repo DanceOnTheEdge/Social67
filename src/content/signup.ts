@@ -3,7 +3,7 @@
  * wording by merging the S4.1 PR. If the consent line changes, change CONSENT_VERSION too:
  * every contact in Resend records the version they agreed to.
  */
-export const CONSENT_VERSION = "calendar-2026-12-15";
+export const CONSENT_VERSION = "calendar-2026-12-14";
 
 export const signup = {
   heading: "Get the calendar by email",

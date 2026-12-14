@@ -53,9 +53,9 @@ describe("Privacy Policy (decision 0006)", () => {
     expect(policyVersions()).toEqual([
       "privacy-2026-12-13",
       "privacy-2026-12-14",
-      "privacy-2026-12-15",
+      "privacy-2026-12-14-v3",
     ]);
-    expect(currentPolicy().version).toBe("privacy-2026-12-15");
+    expect(currentPolicy().version).toBe("privacy-2026-12-14-v3");
     expect(policyVersion("nope")).toBeUndefined();
   });
 });

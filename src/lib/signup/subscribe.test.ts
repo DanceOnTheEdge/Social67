@@ -6,7 +6,12 @@ import type { ResendRequest, ResendResponse } from "@/lib/email/resend";
 import { subscribe } from "./subscribe";
 
 const person = { firstName: "Maria", email: "maria@gmail.com" };
-const live = { VERCEL_ENV: "production", RESEND_API_KEY: "re_test", RESEND_TOPIC_ID: "topic-1" };
+const live = {
+  VERCEL_ENV: "production",
+  RESEND_API_KEY: "re_test",
+  RESEND_TOPIC_ID: "topic-1",
+  RESEND_SEGMENT_ID: "segment-1",
+};
 const reply = (status: number): ResendResponse => ({ ok: status < 300, status, data: null });
 
 /** A stand-in for Resend that answers each call in turn and records what was asked. */
@@ -30,7 +35,7 @@ describe("adding someone to the calendar email (decision 0009)", () => {
     expect(resend.calls).toEqual([]);
   });
 
-  it("creates the contact, opted in to the topic, with the consent version", async () => {
+  it("creates the contact in the segment, opted in to the topic, with the consent version", async () => {
     const resend = fakeResend(200);
     expect(await subscribe(person, live, resend.make)).toBe("ok");
     expect(resend.calls).toEqual([
@@ -40,6 +45,7 @@ describe("adding someone to the calendar email (decision 0009)", () => {
         body: {
           email: "maria@gmail.com",
           first_name: "Maria",
+          segments: [{ id: "segment-1" }],
           topics: [{ id: "topic-1", subscription: "opt_in" }],
           properties: { s67_consent: CONSENT_VERSION, s67_source: "social67.com" },
         },
@@ -47,21 +53,22 @@ describe("adding someone to the calendar email (decision 0009)", () => {
     ]);
   });
 
-  it("opts an existing contact in again", async () => {
-    const resend = fakeResend(409, 200, 200);
+  it("adds an existing contact to the segment and opts them in again", async () => {
+    const resend = fakeResend(409, 200, 200, 200);
     expect(await subscribe(person, live, resend.make)).toBe("ok");
     expect(resend.calls.map((c) => `${c.method} ${c.path}`)).toEqual([
       "POST /contacts",
       "PATCH /contacts/maria%40gmail.com",
+      "POST /contacts/maria%40gmail.com/segments/segment-1",
       "PATCH /contacts/maria%40gmail.com/topics",
     ]);
-    expect(resend.calls[2].body).toEqual({ topics: [{ id: "topic-1", subscription: "opt_in" }] });
+    expect(resend.calls[3].body).toEqual({ topics: [{ id: "topic-1", subscription: "opt_in" }] });
   });
 
   it("reports a failure without logging the person's details", async () => {
     const log = vi.spyOn(console, "error").mockImplementation(() => {});
     expect(await subscribe(person, live, fakeResend(500).make)).toBe("error");
-    expect(await subscribe(person, live, fakeResend(409, 200, 500).make)).toBe("error");
+    expect(await subscribe(person, live, fakeResend(409, 200, 200, 500).make)).toBe("error");
     const failing: ResendRequest = async () => {
       throw new DOMException("timed out", "TimeoutError");
     };
@@ -73,6 +80,9 @@ describe("adding someone to the calendar email (decision 0009)", () => {
     const log = vi.spyOn(console, "error").mockImplementation(() => {});
     const resend = fakeResend(200);
     expect(await subscribe(person, { VERCEL_ENV: "production" }, resend.make)).toBe("error");
+    expect(await subscribe(person, { ...live, RESEND_SEGMENT_ID: undefined }, resend.make)).toBe(
+      "error",
+    );
     expect(resend.calls).toEqual([]);
     expect(log).toHaveBeenCalled();
   });
