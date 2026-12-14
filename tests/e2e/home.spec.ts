@@ -27,6 +27,12 @@ test("the page says who runs Social 67 and where the $12 goes", async ({ page })
   await expect(page.locator("footer")).toContainText(
     "A program of Dance On The Edge, a 501(c)(3) nonprofit · EIN 35-2862774",
   );
+  await expect(
+    page.locator("footer").getByRole("link", { name: "Dance On The Edge" }),
+  ).toHaveAttribute(
+    "href",
+    "https://www.danceontheedge.com/?utm_source=social67&utm_medium=referral&utm_content=footer",
+  );
 });
 
 test("the links go where they should", async ({ page }) => {
