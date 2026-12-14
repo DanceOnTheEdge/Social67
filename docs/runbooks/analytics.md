@@ -13,7 +13,8 @@ Created with the Admin API (an idempotent script run by Claude with the owner's 
   file downloads and browser-history page changes are off (the site reports its own page
   views and clicks).
 - Data retention 14 months (event and user data); Google signals off.
-- Key events: `rsvp_click`, `directions_click`, `paso_unido_click` (plus Google's default
+- Key events: `rsvp_click`, `directions_click`, `paso_unido_click`, `calendar_signup` (added
+  December 14, 2026, decision 0009) (plus Google's default
   `purchase`, which this site never sends).
 
 To check by hand: Admin → Property settings → the items above.

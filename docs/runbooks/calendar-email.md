@@ -35,8 +35,12 @@ Done by Claude with the owner's yes. What exists:
 5. **Vercel → social67 → Environment Variables, Production only**: `RESEND_API_KEY`
    (sensitive), `RESEND_TOPIC_ID` (the topic's id) and `RESEND_SEGMENT_ID` (the segment's id). If the key is ever lost or leaked:
    make a new key in Resend, replace `RESEND_API_KEY`, redeploy, then delete the old key.
-6. **Still to do after the merge — Google Analytics → Admin → Key events**: mark
-   `calendar_signup` once it has appeared (with the owner's yes).
+6. **Google Analytics → Admin → Key events**: `calendar_signup` is a key event (added
+   December 14, 2026, with the owner's yes; counted once per event).
+
+Checked December 14, 2026: the owner signed up on social67.com and landed in the segment,
+opted in to the topic, with `s67_consent` = `calendar-2026-12-14`. The January draft was made by
+running the schedule once by hand; it was not sent.
 
 ## Checking it works (after the S4.1 merge)
 
