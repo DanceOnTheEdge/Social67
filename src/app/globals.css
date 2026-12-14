@@ -398,3 +398,72 @@ a:hover {
 .nowrap {
   white-space: nowrap;
 }
+
+/* The calendar email sign-up (Slice S4.1, decision 0009). */
+.signup-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 40rem) {
+  .signup-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.signup label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-weight: 600;
+}
+
+.signup input {
+  /* Browsers size inputs to about 20 characters; let them shrink to fit 360px. */
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.6rem 0.8rem;
+  border: 2px solid var(--muted);
+  border-radius: 0.5rem;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-weight: 400;
+}
+
+.signup button {
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+}
+
+.signup button:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.signup-consent {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.signup-consent a {
+  color: var(--accent);
+}
+
+.signup-status:empty {
+  display: none;
+}
+
+.signup-status {
+  margin: 1rem 0 0;
+}
+
+.signup-done {
+  padding: 1rem;
+  border-left: 4px solid var(--accent);
+  background: var(--panel);
+}

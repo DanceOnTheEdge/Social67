@@ -7,6 +7,7 @@ import { EVENTBRITE } from "@/lib/site";
 import { Calendar, NextNight } from "./calendar";
 import { Footer } from "./footer";
 import { HeroVideo } from "./hero-video";
+import { SignupSection } from "./signup-form";
 import { structuredData } from "./structured-data";
 
 // Re-read the calendar Sheet at most every 15 minutes (CALENDAR_REFRESH_SECONDS; this value
@@ -100,6 +101,8 @@ export default async function Home() {
         </section>
 
         {nights && <Calendar months={byMonth(nights)} />}
+
+        <SignupSection />
 
         <section className="section section-highlight" aria-labelledby="paso-title">
           <h2 id="paso-title">Taking a Paso Unido course?</h2>

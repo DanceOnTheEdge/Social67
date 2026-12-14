@@ -1,6 +1,6 @@
 import { parsePolicy } from "@/lib/policies/markdown";
 
-import { PRIVACY_2026_12_13, PRIVACY_2026_12_14 } from "./privacy";
+import { PRIVACY_2026_12_13, PRIVACY_2026_12_14, PRIVACY_2026_12_14_V3 } from "./privacy";
 
 /**
  * Published Privacy Policy versions, oldest first (decision 0006). Each stays online at a
@@ -14,7 +14,11 @@ export interface PolicyDocument {
   body: string;
 }
 
-const versions: readonly PolicyDocument[] = [PRIVACY_2026_12_13, PRIVACY_2026_12_14];
+const versions: readonly PolicyDocument[] = [
+  PRIVACY_2026_12_13,
+  PRIVACY_2026_12_14,
+  PRIVACY_2026_12_14_V3,
+];
 
 export const currentPolicy = (): PolicyDocument => versions[versions.length - 1];
 
