@@ -2,17 +2,21 @@
 
 Decision 0007. Do these once; then the IDs go in Vercel (Production only).
 
-## Google Analytics 4
+## Google Analytics 4 (done December 13, 2026)
 
-1. analytics.google.com → Admin → **Create → Property**, in the same account as Paso Unido.
-   Name **Social 67**, time zone **United States – Los Angeles**, currency **USD**.
-2. **Data streams → Web**: URL `https://social67.com`, name **social67.com**. Turn **off**
-   "Enhanced measurement" outbound clicks and form interactions (the site reports its own
-   clicks). Copy the **Measurement ID** (starts with `G-`).
-3. Admin → **Data collection and modification → Data retention**: event data **14 months**.
-4. Admin → **Data collection**: leave **Google signals off**.
-5. After the first visits arrive (up to a day): Admin → **Events**, mark `rsvp_click`,
-   `directions_click` and `paso_unido_click` as **key events**.
+Created with the Admin API (an idempotent script run by Claude with the owner's approval):
+
+- Property **Social 67** (`properties/569460045`), account 329867577, Los Angeles time, USD.
+- Web stream **social67.com** → `https://social67.com`. Measurement ID **G-RE8VPP0H0K**
+  (public: it appears in every page).
+- Enhanced measurement: scrolls only. Outbound clicks, form interactions, site search, video,
+  file downloads and browser-history page changes are off (the site reports its own page
+  views and clicks).
+- Data retention 14 months (event and user data); Google signals off.
+- Key events: `rsvp_click`, `directions_click`, `paso_unido_click` (plus Google's default
+  `purchase`, which this site never sends).
+
+To check by hand: Admin → Property settings → the items above.
 
 ## Meta Pixel
 

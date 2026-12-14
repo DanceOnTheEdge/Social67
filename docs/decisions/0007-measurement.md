@@ -16,5 +16,5 @@ merges the S3.2 PR, which also publishes Privacy Policy v2.
   custom events `RSVPClick`, `DirectionsClick` and `PasoUnidoClick`: they are clicks, not
   leads or purchases. Addresses keep only campaign tags (utm\_\*, gclid, fbclid). Google
   signals and ad personalization are off. No names or emails, ever (there are no forms).
-- **In Google Analytics.** The three clicks are key events; data retention is 14 months (as
+- **In Google Analytics** (property "Social 67", `G-RE8VPP0H0K`). The three clicks are key events; data retention is 14 months (as
   Privacy Policy v2 says).
