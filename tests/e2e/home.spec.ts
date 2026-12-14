@@ -17,6 +17,18 @@ test("the page shows the confirmed facts", async ({ page }) => {
   await expect(page.getByText("Just give your name at the door.")).toBeVisible();
 });
 
+test("the page says who runs Social 67 and where the $12 goes", async ({ page }) => {
+  // Google Ad Grants asks for this (decision 0008); the wording is the owner's.
+  await page.goto("/#fees");
+  const fees = page.getByRole("region", { name: "Where your $12 goes" });
+  await expect(fees).toBeInViewport();
+  await expect(fees).toContainText("a program of Dance On The Edge, a 501(c)(3) nonprofit");
+  await expect(fees).toContainText("Your $12 covers the night");
+  await expect(page.locator("footer")).toContainText(
+    "A program of Dance On The Edge, a 501(c)(3) nonprofit · EIN 35-2862774",
+  );
+});
+
 test("the links go where they should", async ({ page }) => {
   await page.goto("/");
   const eventbrite = "https://www.eventbrite.com/o/social-67-110388883731";

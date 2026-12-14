@@ -38,6 +38,22 @@ describe("structured data for search engines", () => {
     expect(events[1]).not.toHaveProperty("performer");
   });
 
+  it("names Dance On The Edge, the nonprofit behind Social 67, without an address", () => {
+    const [event] = structuredData(null);
+    expect(event).toMatchObject({
+      organizer: {
+        name: "Social 67",
+        parentOrganization: {
+          "@type": "NGO",
+          name: "Dance On The Edge",
+          nonprofitStatus: "https://schema.org/Nonprofit501c3",
+          taxID: "35-2862774",
+        },
+      },
+    });
+    expect(event.organizer.parentOrganization).not.toHaveProperty("address");
+  });
+
   it("falls back to the weekly schedule when no coming night is listed", () => {
     const [event] = structuredData([{ date: "2026-12-16", off: false, listed: false }]);
     expect(event).toHaveProperty("eventSchedule");
